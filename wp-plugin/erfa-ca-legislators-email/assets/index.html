@@ -241,7 +241,8 @@ Respectfully,
             if (matchedAssembly) appendRecipientEmail(recipients, seen, matchedAssembly.email);
             if (matchedSenator) {
                 appendRecipientEmail(recipients, seen, matchedSenator.email);
-                appendRecipientEmail(recipients, seen, matchedSenator.assistant);
+                // CC/assistant addresses temporarily cleared (Tony, 2026-12-17):
+                // email goes only to the user's Assembly member and Senator.
             }
             return recipients.join(',');
         }
