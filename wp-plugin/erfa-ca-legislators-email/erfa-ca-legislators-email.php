@@ -2,12 +2,12 @@
 /**
  * Plugin Name: ERFA CA Legislators Email Tool
  * Description: Email your CA Assembly member and State Senator (matched by address) in support of the CA Anti-Crime Open Letter, plus organization sign-on form and signatory list.
- * Version: 1.0.2
+ * Version: 1.0.3
  * Author: ERFA PAC
  */
 if (!defined('ABSPATH')) exit;
 
-define('ERFA_CA_LEGISLATORS_VERSION', '1.0.2');
+define('ERFA_CA_LEGISLATORS_VERSION', '1.0.3');
 define('ERFA_SIGNON_OPTION', 'erfa_signon_entries');
 
 /* ---------------------------------------------------------------------------
@@ -256,6 +256,25 @@ add_action('rest_api_init', function () {
                 'status'  => 'pending',
             ];
             erfa_signon_save($entries);
+
+            // Notify the site admin so a pending sign-on is not missed
+            // while waiting for approval in WP Admin.
+            $admin_email = get_option('admin_email');
+            if ($admin_email && is_email($admin_email)) {
+                $pending = count(array_filter($entries, function ($e) {
+                    return ($e['status'] ?? '') === 'pending';
+                }));
+                $subject = sprintf('[ERFA PAC] New open letter sign-on pending: %s', $org);
+                $body = "A new organization has signed on to the CA Anti-Crime Open Letter and is pending approval.\n\n"
+                    . "Organization: {$org}\n"
+                    . "Contact: {$contact}" . ($title !== '' ? " ({$title})" : '') . "\n"
+                    . "Contact email: {$email}\n"
+                    . "City: {$city}\n"
+                    . ($website !== '' ? "Website: {$website}\n" : '')
+                    . "\nPending sign-ons: {$pending}\n"
+                    . "Review and approve: " . admin_url('admin.php?page=erfa-signons') . "\n";
+                wp_mail($admin_email, $subject, $body);
+            }
 
             return rest_ensure_response([
                 'success' => true,
