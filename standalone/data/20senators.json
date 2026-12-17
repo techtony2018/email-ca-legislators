@@ -1,10 +1,10 @@
 {
   "senators": [
     {
-      "name": "Ben Allen",
+      "name": "Brian Goldsmith",
       "district": "24",
-      "email": "Senator.Allen@senate.ca.gov",
-      "assistant": "Tina.Andolina@sen.ca.gov",
+      "email": "Senator.Goldsmith@senate.ca.gov",
+      "assistant": "",
       "county": "Los Angeles"
     },
     {
@@ -29,10 +29,10 @@
       "county": "San Diego, Orange"
     },
     {
-      "name": "Anna Caballero",
+      "name": "Esmeralda Soria",
       "district": "14",
-      "email": "Senator.Caballero@senate.ca.gov",
-      "assistant": "Jeffrey.Roth@sen.ca.gov",
+      "email": "Senator.Soria@senate.ca.gov",
+      "assistant": "",
       "county": "Merced, San Benito, Stanislaus"
     },
     {
@@ -71,10 +71,10 @@
       "county": "Santa Barbara, Ventura"
     },
     {
-      "name": "Mike McGuire",
+      "name": "Damon Connolly",
       "district": "2",
-      "email": "Senator.McGuire@senate.ca.gov",
-      "assistant": "Rebecca.Wachsberg@sen.ca.gov",
+      "email": "Senator.Connolly@senate.ca.gov",
+      "assistant": "",
       "county": "Humboldt, Mendocino, Sonoma, Marin, Trinity"
     },
     {
@@ -127,10 +127,10 @@
       "county": "Los Angeles, Ventura"
     },
     {
-      "name": "Thomas Umberg",
+      "name": "Avelino Valencia",
       "district": "34",
-      "email": "Senator.Umberg@senate.ca.gov",
-      "assistant": "Aria.Ghafari@sen.ca.gov",
+      "email": "Senator.Valencia@senate.ca.gov",
+      "assistant": "",
       "county": "Orange"
     },
     {

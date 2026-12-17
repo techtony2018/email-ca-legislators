@@ -1,6 +1,6 @@
 {
   "description": "California State Senators",
-  "source": "https://www.senate.ca.gov/senators",
+  "source": "https://www.senate.ca.gov/senators (roster checked 2026-12-17, 2027-28 session)",
   "senators": [
     {
       "name": "Senator Megan Dahle",
@@ -10,9 +10,9 @@
       "county": "Butte, Lassen, Modoc, Nevada, Placer, Plumas, Shasta, Sierra, Siskiyou, Sutter, Tehama, Yuba"
     },
     {
-      "name": "Senator Mike McGuire",
-      "email": "Senator.McGuire@senate.ca.gov",
-      "assistant": "Rebecca.Wachsberg@sen.ca.gov",
+      "name": "Senator Damon Connolly",
+      "email": "Senator.Connolly@senate.ca.gov",
+      "assistant": "",
       "district": "2",
       "county": "Humboldt, Mendocino, Sonoma, Marin, Trinity"
     },
@@ -24,9 +24,9 @@
       "county": "Napa, Solano, Sonoma, Yolo"
     },
     {
-      "name": "Senator Marie Alvarado-Gil",
-      "email": "Senator.Alvarado-Gil@senate.ca.gov",
-      "assistant": "Vanessa.Bravo@sen.ca.gov",
+      "name": "Senator Alexandra Duarte",
+      "email": "Senator.Duarte@senate.ca.gov",
+      "assistant": "",
       "district": "4",
       "county": "Alpine, Amador, Calaveras, El Dorado, Mono, Sacramento, Tuolumne"
     },
@@ -66,9 +66,9 @@
       "county": "Contra Costa"
     },
     {
-      "name": "Senator Aisha Wahab",
-      "email": "Senator.Wahab@senate.ca.gov",
-      "assistant": "Nurges.Gheyszada@sen.ca.gov",
+      "name": "Senator Scott Sakakihara",
+      "email": "Senator.Sakakihara@senate.ca.gov",
+      "assistant": "",
       "district": "10",
       "county": "Alameda, Santa Clara"
     },
@@ -80,9 +80,9 @@
       "county": "San Francisco"
     },
     {
-      "name": "Senator Shannon Grove",
-      "email": "Senator.Grove@senate.ca.gov",
-      "assistant": "Lindsey.Dietz@sen.ca.gov",
+      "name": "Senator Nathan Magsig",
+      "email": "Senator.Magsig@senate.ca.gov",
+      "assistant": "",
       "district": "12",
       "county": "Kern, San Bernardino, Tulare"
     },
@@ -94,9 +94,9 @@
       "county": "San Mateo, Santa Clara"
     },
     {
-      "name": "Senator Anna Caballero",
-      "email": "Senator.Caballero@senate.ca.gov",
-      "assistant": "Jeffrey.Roth@sen.ca.gov",
+      "name": "Senator Esmeralda Soria",
+      "email": "Senator.Soria@senate.ca.gov",
+      "assistant": "",
       "district": "14",
       "county": "Merced, San Benito, Stanislaus"
     },
@@ -164,9 +164,9 @@
       "county": "Kern, Los Angeles, San Bernardino"
     },
     {
-      "name": "Senator Benjamin Allen",
-      "email": "Senator.Allen@senate.ca.gov",
-      "assistant": "Tina.Andolina@sen.ca.gov",
+      "name": "Senator Brian Goldsmith",
+      "email": "Senator.Goldsmith@senate.ca.gov",
+      "assistant": "",
       "district": "24",
       "county": "Los Angeles"
     },
@@ -178,9 +178,9 @@
       "county": "Los Angeles"
     },
     {
-      "name": "Senator Maria Elena Durazo",
-      "email": "Senator.Durazo@senate.ca.gov",
-      "assistant": "Jennifer.Richard@sen.ca.gov",
+      "name": "Senator Sara Hernandez",
+      "email": "Senator.Hernandez@senate.ca.gov",
+      "assistant": "",
       "district": "26",
       "county": "Los Angeles"
     },
@@ -234,9 +234,9 @@
       "county": "Los Angeles"
     },
     {
-      "name": "Senator Thomas Umberg",
-      "email": "Senator.Umberg@senate.ca.gov",
-      "assistant": "Aria.Ghafari@sen.ca.gov",
+      "name": "Senator Avelino Valencia",
+      "email": "Senator.Valencia@senate.ca.gov",
+      "assistant": "",
       "district": "34",
       "county": "Orange"
     },
@@ -248,9 +248,9 @@
       "county": "Los Angeles"
     },
     {
-      "name": "Senator Tony Strickland",
-      "email": "Senator.Strickland@senate.ca.gov",
-      "assistant": "Jennifer.Carey@sen.ca.gov",
+      "name": "Senator Chris Duncan",
+      "email": "Senator.Duncan@senate.ca.gov",
+      "assistant": "",
       "district": "36",
       "county": "Los Angeles, Orange"
     },
@@ -276,9 +276,9 @@
       "county": "San Diego"
     },
     {
-      "name": "Senator Brian W. Jones",
-      "email": "Senator.Jones@senate.ca.gov",
-      "assistant": "Craig.Wilson@sen.ca.gov",
+      "name": "Senator Mara Elliott",
+      "email": "Senator.Elliott@senate.ca.gov",
+      "assistant": "",
       "district": "40",
       "county": "San Diego"
     }
