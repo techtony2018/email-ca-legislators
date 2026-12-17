@@ -2,12 +2,12 @@
 /**
  * Plugin Name: ERFA CA Legislators Email Tool
  * Description: Email your CA Assembly member and State Senator (matched by address) in support of the CA Anti-Crime Open Letter, plus organization sign-on form and signatory list.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Author: ERFA PAC
  */
 if (!defined('ABSPATH')) exit;
 
-define('ERFA_CA_LEGISLATORS_VERSION', '1.0.0');
+define('ERFA_CA_LEGISLATORS_VERSION', '1.0.1');
 define('ERFA_SIGNON_OPTION', 'erfa_signon_entries');
 
 /* ---------------------------------------------------------------------------
@@ -333,7 +333,7 @@ function erfa_signon_admin_page() {
         } else {
             echo '<button class="button" name="erfa_signon_action" value="unapprove">Unapprove</button> ';
         }
-        echo '<button class="button" name="erfa_signon_action" value="delete" onclick="return confirm(\'Delete this sign-on?\');">Delete</button>';
+        echo '<button class="button" name="erfa_signon_action" value="delete">Delete</button>';
         echo '</form></td>';
         echo '</tr>';
     }
