@@ -3,14 +3,14 @@ set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 STANDALONE="$ROOT_DIR/standalone"
-PLUGIN="$ROOT_DIR/wp-plugin/erfa-aca7-email"
+PLUGIN="$ROOT_DIR/wp-plugin/erfa-ca-legislators-email"
 
 if [[ ! -d "$STANDALONE" ]]; then
   echo "Missing standalone/" >&2
   exit 1
 fi
 if [[ ! -d "$PLUGIN" ]]; then
-  echo "Missing wp-plugin/erfa-aca7-email/" >&2
+  echo "Missing wp-plugin/erfa-ca-legislators-email/" >&2
   exit 1
 fi
 

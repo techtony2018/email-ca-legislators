@@ -1,63 +1,64 @@
-# ERFA Email Tool: Standalone + WordPress Plugin
+# ERFA CA Legislators Email Tool + Open Letter Sign-On
 
-This repo contains **two deliverables**:
+Adapted from the ACA-7 email tool (`email-legislators` repo). This version emails the
+user's **own California Assembly member and State Senator**, matched from their address,
+in support of the CA Anti-Crime Open Letter. It also provides an organization
+**sign-on form** and **signatory list** for the open letter page.
 
-1) **Standalone web app** (for local dev/testing)
-- Location: `standalone/`
+## Deliverables
 
-2) **WordPress plugin** (what’s deployed on erfapac.com)
-- Location: `wp-plugin/erfa-aca7-email/`
+1) **Standalone web app** (local dev/testing) — `standalone/`
+2) **WordPress plugin** (deployed on erfapac.com) — `wp-plugin/erfa-ca-legislators-email/`
 
-## Which one is “the real thing”?
+Production is the WordPress plugin. The ACA-7 plugin (`wp-plugin/erfa-aca7-email/`)
+is kept in this repo for reference only; it is not part of this tool.
 
-**Production is the WordPress plugin.**
+## Shortcodes
 
-We keep the standalone UI in sync with the plugin’s embedded UI so you can iterate locally, then ship via the plugin.
+- `[ca_legislators_email_tool]` — address lookup + email composer
+  (To: user's Assembly member + Senator; send via mail app / Gmail / Outlook / Yahoo)
+- `[open_letter_signon_form]` — organization sign-on form
+  (org name, contact name/title/email, city, website; submissions are **pending**
+  until approved in WP Admin → Open Letter Sign-Ons; contact emails are never published)
+- `[open_letter_signatories]` — approved signatory list (organization — city)
 
-## Repo layout
+## How matching works
 
-- `standalone/`
-  - `index.html` — main UI
-  - `server.js` — local dev server
-  - `data/` — JSON (districts / senators / ZIP mapping)
-  - `img/` — assets
+1. ZIP code → Assembly district + Senate district (official SDMG zip directories,
+   highest-percent district per ZIP; 1,808 ZIPs, both maps complete)
+2. Fallback: official Find Your Representative API (address-precise) via CORS proxy
+3. Manual select dropdowns
 
-- `wp-plugin/erfa-aca7-email/`
-  - `erfa-aca7-email.php` — WP plugin bootstrap (version lives here)
-  - `assets/index.html` — embedded UI used by the shortcode
-  - `assets/data/*` — data used by the UI
+Data files (`standalone/data/`, synced into plugin assets):
 
-- `scripts/`
-  - `sync-standalone-to-wp-plugin.sh` — copies `standalone/{index.html,data,img}` into the plugin assets
+- `80assembly.json` — 80 Assembly members (2027–28 session; names/districts checked
+  against assembly.ca.gov 2026-12-17; AD32 vacant at that date)
+- `40senators.json` — 40 Senators (roster checked against senate.ca.gov 2026-12-17)
+- `AssemblyZipMap.json` / `SenateZipMap.json` — ZIP → district
+  (Senate Office of Demographics 2025 zip directories)
+
+Refresh member data after each election / vacancy change.
 
 ## Run standalone locally
 
 ```bash
 cd standalone
-npm install
-node server.js
+node server.js   # or any static server
 ```
 
 ## Sync standalone → WordPress plugin assets
-
-After editing the standalone UI/data:
 
 ```bash
 ./scripts/sync-standalone-to-wp-plugin.sh
 ```
 
-## Versioning (source of truth)
-WordPress reads the plugin version from the **plugin header** in:
-- `wp-plugin/erfa-aca7-email/erfa-aca7-email.php` → `Version: x.y.z`
+## Versioning
 
-We also keep it in sync in:
-- `define('ERFA_ACA7_EMAIL_VERSION', 'x.y.z')` (same file)
-- `wp-plugin/erfa-aca7-email/version.txt`
+Plugin version lives in `wp-plugin/erfa-ca-legislators-email/erfa-ca-legislators-email.php`
+(header `Version:` + `ERFA_CA_LEGISLATORS_VERSION`), mirrored in `version.txt`.
 
 ## Deploy to WordPress
 
-Zip **the folder** `wp-plugin/erfa-aca7-email/` and upload in WP Admin:
-
-**Plugins → Add New → Upload Plugin**
-
-(When prompted, choose **“Replace current with uploaded”.**)
+Zip the folder `wp-plugin/erfa-ca-legislators-email/` and upload in WP Admin:
+**Plugins → Add New → Upload Plugin** (choose "Replace current with uploaded" on update),
+then activate.

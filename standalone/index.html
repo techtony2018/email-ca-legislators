@@ -3,81 +3,52 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vote No on ACA-7!</title>
+    <title>Email Your Assembly Member and Senator</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f5f5f5; padding: 20px; line-height: 1.6; }
-        .container { width: 100%; max-width: 1100px; margin: 0 auto; background: white; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); overflow: hidden; }
+        .container { width: 100%; max-width: 900px; margin: 0 auto; background: white; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); overflow: hidden; }
         .header { background: #fff; color: #004aad; padding: 24px; text-align: center; }
         .header-title { display:flex; align-items:center; justify-content:center; gap:10px; font-size:24px; font-weight:700; color:#004aad; }
-        .header h1 { display:none; }
-        .header p { opacity: 0.9; font-size: 24px; font-weight: 600; margin-top:8px; color:#004aad; }
+        .header p { opacity: 0.9; font-size: 17px; font-weight: 600; margin-top:8px; color:#004aad; }
         .content { padding: 24px; }
         .section { margin-bottom: 24px; }
-        .section h2 { font-size: 16px; color: #333; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid #eee; }
         .form-group { margin-bottom: 16px; }
         .form-group label { display: block; font-size: 14px; color: #555; margin-bottom: 6px; font-weight: 500; }
         .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 16px; transition: border-color 0.2s; }
-        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: #c00; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: #004aad; }
         .form-group textarea { min-height: 200px; resize: vertical; font-family: inherit; }
-        .template-buttons { display: flex; gap: 12px; margin-bottom: 12px; }
-        .template-btn { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border: 1px solid #ccc; background: #f7f7f7; border-radius: 12px; cursor: pointer; font-size: 15px; font-weight: 600; text-align: center; transition: all 0.2s; color:#222; }
-        .template-btn input { margin: 0; }
-        .template-btn.active, .template-btn:hover { background: #eee; color: #111; border-color: #888; }
-        .your-info { background: #fafafa; padding: 16px; border-radius: 8px; }
         .address-section { background: #e8f4fd; padding: 16px; border-radius: 8px; margin-bottom: 16px; border: 1px solid #b8daff; }
-        .address-section h3 { font-size: 14px; color: #004085; margin-bottom: 12px; }
         .lookup-btn { padding: 10px 16px; background: #f7f7f7; color: #222; border: 1px solid #ccc; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: 600; min-width: 160px; text-align: center; }
         .lookup-btn:hover { background: #eee; }
         .lookup-btn:disabled { background: #e5e5e5; cursor: not-allowed; color:#888; }
-        .senator-found { background: #d4edda; padding: 12px; border-radius: 6px; margin-top: 12px; color: #155724; font-size: 14px; }
-        .senator-not-found { background: #f8d7da; padding: 12px; border-radius: 6px; margin-top: 12px; color: #721c24; font-size: 14px; }
-        .cc-section { background: #fff3cd; padding: 16px; border-radius: 8px; margin-bottom: 16px; }
-        .cc-section p { font-size: 14px; color: #856404; }
-        .recipient-summary { background: #f8f9fa; padding: 12px; border-radius: 6px; margin-bottom: 16px; font-size: 14px; }
-        .recipient-summary strong { color: #c00; }
+        .rep-found { background: #d4edda; padding: 12px; border-radius: 6px; margin-top: 12px; color: #155724; font-size: 14px; }
+        .rep-not-found { background: #f8d7da; padding: 12px; border-radius: 6px; margin-top: 12px; color: #721c24; font-size: 14px; }
+        .recipient-summary { background: #f8f9fa; padding: 12px; border-radius: 6px; margin-bottom: 16px; font-size: 14px; word-break: break-all; }
+        .recipient-summary strong { color: #004aad; }
         .submit-btn { width: 100%; padding: 16px; background: #f7f7f7; color: #222; border: 1px solid #ccc; border-radius: 8px; font-size: 18px; font-weight: 600; cursor: pointer; transition: background 0.2s; }
         .submit-btn:hover { background: #eee; }
         .footer { padding: 16px 24px; background: #f5f5f5; text-align: center; font-size: 12px; color: #888; }
         .loading { opacity: 0.6; pointer-events: none; }
         .success-message { display: none; background: #d4edda; color: #155724; padding: 16px; border-radius: 8px; margin-bottom: 16px; text-align: center; }
-        .spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid #fff; border-top-color: transparent; border-radius: 50%; animation: spin 1s linear infinite; margin-right: 8px; }
+        .spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid #888; border-top-color: transparent; border-radius: 50%; animation: spin 1s linear infinite; margin-right: 8px; }
         @keyframes spin { to { transform: rotate(360deg); } }
-        /* Debug Panel */
-        #debugPanel { display: none; background: #1a1a2e; color: #0f0; padding: 16px; margin-top: 24px; border-radius: 8px; font-family: monospace; font-size: 12px; }
-        #debugPanel h3 { color: #0f0; margin-bottom: 8px; font-size: 14px; }
-        #debugLog { width: 100%; height: 200px; background: #0a0a0a; color: #0f0; border: 1px solid #333; padding: 8px; font-family: monospace; font-size: 11px; resize: vertical; }
-        #debugClear { background: #333; color: #fff; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; margin-top: 8px; font-size: 11px; }
-        #debugClear:hover { background: #444; }
         .address-row { display: flex !important; gap: 12px; flex-wrap: nowrap; align-items: flex-start; }
         .address-row .form-group { flex: 1; min-width: 0; }
         .address-row .form-group:last-child { flex: 0 0 140px; }
         .address-row .form-group input { width: 100% !important; }
         textarea#emailBody { width: 100%; max-width: 900px; }
-        .history-toolbar { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:12px; flex-wrap:wrap; }
-        .map-panel { display:block; background:#fafafa; border:1px solid #eee; border-radius:8px; padding:12px; margin-bottom:12px; }
-        .map-nav { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:10px; flex-wrap:wrap; }
-        .map-nav-title { font-size:16px; font-weight:700; color:#333; }
-        .back-btn { padding:8px 14px; background:#4285F4; color:#fff; border:1px solid #4285F4; border-radius:6px; cursor:pointer; font-size:13px; font-weight:600; }
-        .back-btn:hover { background:#2f6cd1; }
-        .back-btn[disabled] { background:#ccc; border-color:#aaa; color:#666; cursor:not-allowed; }
-        .map-status { font-size:13px; color:#666; margin-bottom:10px; }
-        #northLocationMap, #centralLocationMap, #southLocationMap, #drilldownLocationMap { width:100%; height:460px !important; min-height:460px !important; display:block; border-radius:8px; background:#f0f0f0; }
-        .split-maps { display:grid; grid-template-columns:repeat(2, 1fr); gap:12px; }
-        .submap-card { background:white; border:1px solid #eee; border-radius:8px; padding:10px; }
-        .submap-card h3 { margin:0 0 8px 0; font-size:15px; color:#333; }
-        .submap-status { font-size:12px; color:#666; margin-bottom:8px; }
-        .hidden { display:none !important; }
-        @media (max-width: 1200px) { .split-maps { grid-template-columns:1fr; } }
+        #debugPanel { display: none; background: #1a1a2e; color: #0f0; padding: 16px; margin-top: 24px; border-radius: 8px; font-family: monospace; font-size: 12px; }
+        #debugLog { width: 100%; height: 200px; background: #0a0a0a; color: #0f0; border: 1px solid #333; padding: 8px; font-family: monospace; font-size: 11px; resize: vertical; }
     </style>
 </head>
 <body>
     <div class="container" style="max-width:900px;margin:0 auto;">
         <div class="header">
-            <div class="header-title"><span style="color:#004aad;">Vote No on ACA-7</span></div>
-            <p id="headlineText">Email Your Senator to Oppose ACA-7 Now!</p>
+            <div class="header-title"><span style="color:#004aad;">Email Your Assembly Member and Senator</span></div>
+            <p id="headlineText">Support the CA Anti-Crime Open Letter — ask your representatives to act on public safety and criminal justice reform.</p>
         </div>
-        
+
         <div class="content">
             <div id="openInBrowser" style="margin-bottom:10px; color:#c00; font-weight:600; display:none;">
                 🛑 Note: Please use this tool in your system browser for best experience.</div>
@@ -107,57 +78,39 @@
                             </div>
                         </div>
                         <div style="display:flex; gap:8px; align-items:center; flex-wrap:nowrap;">
-                            <button type="button" class="lookup-btn" id="lookupBtn" onclick="findSenator()">Find My Senator</button>
-                            <button type="button" class="lookup-btn" id="manualBtn" onclick="toggleManual()">Select Senator</button>
+                            <button type="button" class="lookup-btn" id="lookupBtn" onclick="findRepresentatives()">Find My Representatives</button>
+                            <button type="button" class="lookup-btn" id="manualBtn" onclick="toggleManual()">Select Manually</button>
                         </div>
                         <div id="manualSelect" style="margin-top:8px; display:none;">
+                            <select id="manualAssembly" onchange="manualSelectAssembly(this)" style="width: 100%; padding: 10px; margin-bottom:8px;">
+                                <option value="">-- Select Your Assembly Member --</option>
+                            </select>
                             <select id="manualSenator" onchange="manualSelectSenator(this)" style="width: 100%; padding: 10px;">
-                                <option value="">-- Select a Senator --</option>
+                                <option value="">-- Select Your Senator --</option>
                             </select>
                         </div>
                         <div id="lookupResult"></div>
                     </div>
                 </div>
-                
+
                 <!-- Recipient Summary -->
                 <div class="recipient-summary" id="recipientSummary" style="display: none;">
-                    <strong>To:</strong> <span id="primaryRecipient"></span><br>
-                    <strong>BCC:</strong> <span id="bccRecipients"></span>
+                    <strong>To:</strong> <span id="primaryRecipient"></span>
                 </div>
-                
+
                 <!-- Email Content -->
                 <div class="section">
                     <div class="form-group subject-row">
                         <label for="emailSubject" style="font-size:16px; font-weight:700; color:#333;">Subject:</label>
-                        <span class="subject-text" style="font-size:18px; font-weight:600; color:#111;">URGENT: Please Oppose ACA7</span>
-                        <input type="hidden" id="emailSubject" value="URGENT: Please Oppose ACA7">
+                        <span class="subject-text" style="font-size:18px; font-weight:600; color:#111;">Please Act on Public Safety and Criminal Justice Reform</span>
+                        <input type="hidden" id="emailSubject" value="Please Act on Public Safety and Criminal Justice Reform">
                     </div>
                     <div style="height:12px;"></div>
                     <div class="form-group">
-                        <textarea id="emailBody" required style="min-height: 500px; font-size:16px; line-height:1.5;">
-Dear Senator [SENATOR_NAME] and [COMMITTEE_NAME] members,
-
-ACA-7 is a direct threat to California's constitutional ban on racial and sex discrimination.
-
-This legislation would allow schools, colleges, and universities to discriminate and grant preferential treatment based on race or sex—undermining decades of progress toward equal treatment under the law.
-
-California voters spoke clearly in 2020 when they rejected Prop 16. They don't want discrimination, and they are tired of having to fight their legislators on this.
-
-Please vote NO on ACA-7!
-
-Respectfully,
-
-[YOUR_NAME]
-[YOUR_ADDRESS]
-                        </textarea>
+                        <textarea id="emailBody" required style="min-height: 500px; font-size:16px; line-height:1.5;"></textarea>
                     </div>
                 </div>
-                
-                <!-- CC Section -->
-                <div class="cc-section">
-                    <p>📋 <strong id="ccLabel">Additional senator recipients</strong> will be placed in BCC.</p>
-                </div>
-                
+
                 <!-- Submit -->
                 <div style="display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap;">
                     <button type="submit" class="submit-btn" style="flex: 1 1 220px;">Send via Email App</button>
@@ -165,391 +118,78 @@ Respectfully,
                     <button type="button" class="submit-btn" style="flex: 1 1 220px; background: #0a66c2;" onclick="openOutlookWebmail()">Send via Outlook / Hotmail</button>
                     <button type="button" class="submit-btn" style="flex: 1 1 220px; background: #7b1fa2;" onclick="openYahooMail()">Send via Yahoo Mail</button>
                 </div>
-                <button type="button" id="statsToggleBtn" class="submit-btn" style="margin-top: 10px; width: 100%; padding: 10px 14px; font-size: 15px;" onclick="toggleStatsSection()">Show Statistics</button>
 
                 <div class="success-message" id="successMsg" style="margin-top:4px; margin-bottom:4px; display:none;">
                     Click one of the buttons above to open auto filled email for sending.
                 </div>
             </form>
+            <div id="debugPanel"><h3>Debug Log</h3><textarea id="debugLog" readonly></textarea></div>
         </div>
-        
-        <!-- Sending History (bottom) -->
-        <div class="content" id="sendingHistoryBottom" style="margin-top:4px; display:none;">
-            <div class="section" id="recentSendsSection" style="display: none;">
-                <div id="splitMapPanel" class="map-panel">
-                    <div class="map-nav">
-                        <div>
-                            <div id="mapViewTitle" class="map-nav-title">All Senators</div>
-                            <div id="splitMapStatus" class="map-status" style="margin-bottom:0;">Preparing split maps…</div>
-                        </div>
-                        <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end;">
-                            <button type="button" id="refreshMapBtn" class="back-btn" onclick="refreshMapViewNow()">↻ Refresh Map</button>
-                            <button type="button" id="mapBackBtn" class="back-btn" onclick="resetMapView()" disabled style="display:none;">← Back To All Senators</button>
-                        </div>
-                    </div>
-                    <div id="topLevelMaps" class="split-maps">
-                        <div class="submap-card">
-                            <h3>Northern California</h3>
-                            <div id="northMapStatus" class="submap-status">Waiting to load…</div>
-                            <div id="northLocationMap"></div>
-                        </div>
-                        <div class="submap-card">
-                            <h3>Southern California</h3>
-                            <div id="southMapStatus" class="submap-status">Waiting to load…</div>
-                            <div id="southLocationMap"></div>
-                        </div>
-                    </div>
-                    <div id="drilldownMapCard" class="submap-card hidden">
-                        <h3 id="drilldownMapHeading">Selected Senator</h3>
-                        <div id="drilldownMapStatus" class="submap-status">Waiting to load…</div>
-                        <div id="drilldownLocationMap"></div>
-                    </div>
-                </div>
-                <div style="background: #fafafa; border-radius: 8px; border: 1px solid #eee; max-height: 300px; overflow-y: auto;">
-                    <div class="history-toolbar" style="justify-content: center; padding: 10px 10px 0 10px; margin-bottom: 8px;">
-                        <h3 style="text-align:center; margin-bottom:0; font-size:18px;">Recent 30 Emails, Total Sent: <span id="totalCount" style="color:#c00; font-size:20px;">0</span></h3>
-                    </div>
-                    <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
-                        <thead style="position: sticky; top: 0; background: #f0f0f0;">
-                            <tr>
-                                <th style="padding: 10px; text-align: left; border-bottom: 1px solid #ddd;">Date</th>
-                                <th style="padding: 10px; text-align: left; border-bottom: 1px solid #ddd;">Senator</th>
-                                <th style="padding: 10px; text-align: left; border-bottom: 1px solid #ddd;">City</th>
-                                <th style="padding: 10px; text-align: left; border-bottom: 1px solid #ddd;">ZIP</th>
-                            </tr>
-                        </thead>
-                        <tbody id="recentSendsList"></tbody>
-                    </table>
-                </div>
-            </div>
-            <button type="button" id="trendToggle" onclick="toggleTrend()" style="display:block; margin:12px auto 10px auto; padding:10px 14px; border:1px solid #ddd; background:#fff; border-radius:8px; cursor:pointer;">Show Email Send Trend</button>
-            <div class="section" id="trendSection" style="display:none; margin-bottom:12px;">
-                <h3 style="text-align:center; margin-bottom:8px; font-size:16px;">Email Send Trend (by week, indexed by Sunday)</h3>
-                <div id="trendContent" style="background:#fafafa; border:1px solid #eee; border-radius:8px; padding:10px; font-size:12px; color:#333;"></div>
-            </div>
-        </div>
-        
-        <!-- Debug Panel (shown when ?debug=on) -->
-    </div>
-
-    <div class="footer">
-        Powered by <a href="https://erfapac.com" target="_blank" rel="noopener">Equal Rights for All PAC</a>, part of the ACA7 Coalition • Email sent directly from your own email client, only city & zipcode is saved for statistics. <span id="appVersionText">{{APP_VERSION_LABEL}}</span>
     </div>
 
     <script>
-        // Detect if not in a system browser (e.g., embedded webviews / in-app browsers)
+        // CA Legislators email tool: email goes to the user's own Assembly member
+        // and State Senator, matched from their address (ZIP first, official
+        // Find Your Representative API as fallback, manual select last).
 
-        // Senator Data with district info for matching
-        const defaultSenators = [
-            { name: "Senator Ben Allen", email: "Senator.Allen@senate.ca.gov", assistant: "Tina.Andolina@sen.ca.gov", district: "26", county: "Los Angeles" },
-            { name: "Senator Bob Archuleta", email: "Senator.Archuleta@senate.ca.gov", assistant: "John.Ackler@sen.ca.gov", district: "30", county: "Los Angeles" },
-            { name: "Senator Angelique Ashby", email: "Senator.Ashby@senate.ca.gov", assistant: "Cassidy.Denny@sen.ca.gov", district: "8", county: "Sacramento" },
-            { name: "Senator Catherine Blakespear", email: "Senator.Blakespear@senate.ca.gov", assistant: "Jack.Christensen@sen.ca.gov", district: "38", county: "San Diego, Orange" },
-            { name: "Senator Anna Caballero", email: "Senator.Caballero@senate.ca.gov", assistant: "Jeffrey.Roth@sen.ca.gov", district: "12", county: "Merced, Stanislaus" },
-            { name: "Senator Sabrina Cervantes", email: "Senator.Cervantes@senate.ca.gov", assistant: "Cesar.Andujo@sen.ca.gov", district: "14", county: "Riverside" },
-            { name: "Senator Dave Cortese", email: "Senator.Cortese@senate.ca.gov", assistant: "Sunshine.Borelli@sen.ca.gov", district: "15", county: "Santa Clara" },
-            { name: "Senator Tim Grayson", email: "Senator.Grayson@senate.ca.gov", assistant: "Aaron.Moreno@sen.ca.gov", district: "14", county: "Contra Costa" },
-            { name: "Senator Melissa Hurtado", email: "Senator.Hurtado@senate.ca.gov", assistant: "Aaron.Brieno@sen.ca.gov", district: "16", county: "Fresno, Kern" },
-            { name: "Senator Monique Limón", email: "Senator.Limon@senate.ca.gov", assistant: "Mariana.Sabeniano@sen.ca.gov", district: "19", county: "Santa Barbara, Ventura" },
-            { name: "Senator Mike McGuire", email: "Senator.McGuire@senate.ca.gov", assistant: "Rebecca.Wachsberg@sen.ca.gov", district: "2", county: "Humboldt, Mendocino, Sonoma" },
-            { name: "Senator Jerry McNerney", email: "Senator.McNerney@senate.ca.gov", assistant: "Katerina.Robinson@sen.ca.gov", district: "5", county: "San Joaquin, Solano" },
-            { name: "Senator Caroline Menjivar", email: "Senator.Menjivar@senate.ca.gov", assistant: "Cameron.Urkofsky@sen.ca.gov", district: "20", county: "Los Angeles" },
-            { name: "Senator Steve Padilla", email: "Senator.Padilla@senate.ca.gov", assistant: "Dan.Reeves@sen.ca.gov", district: "18", county: "San Diego" },
-            { name: "Senator Sasha Renée Pérez", email: "Senator.Perez@senate.ca.gov", assistant: "Edmundo.Cuevas@sen.ca.gov", district: "25", county: "Los Angeles" },
-            { name: "Senator Sasha Renée Pérez", email: "Senator.Perez@senate.ca.gov", assistant: "Edmundo.Cuevas@sen.ca.gov", district: "25", county: "Los Angeles" },
-            { name: "Senator Eloise Reyes", email: "Senator.Reyes@senate.ca.gov", assistant: "Matthew.Hamlett@sen.ca.gov", district: "31", county: "San Bernardino" },
-            { name: "Senator Susan Rubio", email: "Senator.Rubio@senate.ca.gov", assistant: "Alex.Hirsch@sen.ca.gov", district: "22", county: "Los Angeles" },
-            { name: "Senator Henry Stern", email: "Senator.Stern@senate.ca.gov", assistant: "", district: "27", county: "Los Angeles, Ventura" },
-            { name: "Senator Thomas Umberg", email: "Senator.Umberg@senate.ca.gov", assistant: "Aria.Ghafari@sen.ca.gov", district: "34", county: "Orange" },
-            { name: "Senator Scott Wiener", email: "Senator.Wiener@senate.ca.gov", assistant: "Krista.Pfefferkorn@sen.ca.gov", district: "11", county: "San Francisco" }
-        ];
-        const defaultTargetCommittee = [
-            { name: "Senator Scott Wiener", email: "Senator.Wiener@senate.ca.gov", assistant: "Krista.Pfefferkorn@sen.ca.gov", district: "11", xHandle: "@Scott_Wiener", role: "Chair" },
-            { name: "Senator Steven \"Steve\" Choi", email: "Senator.Choi@senate.ca.gov", assistant: "marissa.dunn@sen.ca.gov", district: "37", xHandle: "@SenatorChoi", role: "Vice-Chair" },
-            { name: "Senator Benjamin Allen", email: "Senator.Allen@senate.ca.gov", assistant: "Shoshana.Levy@sen.ca.gov", district: "24", xHandle: "@SenBenAllen" },
-            { name: "Senator Sabrina Cervantes", email: "Senator.Cervantes@senate.ca.gov", assistant: "Cesar.Anda@sen.ca.gov", district: "31", xHandle: "@SenCervantes" },
-            { name: "Senator Thomas Umberg", email: "Senator.Umberg@senate.ca.gov", assistant: "Aria.Ghafari@sen.ca.gov", district: "34", xHandle: "@senatorumberg" }
-        ];
-        let senators = [...defaultSenators];
-        let bccSenators = [...defaultSenators];
-        let targetCommitteeSenators = [...defaultTargetCommittee];
-        let targetCommitteeStaffEmails = [];
-        let targetCommitteeName = 'Senate Elections and Constitutional Amendments Committee';
-        const displayName = (s) => (s && s.name) ? s.name.replace(/^Senator\s+/i, '') : '';
-
-        
-        // ZIP to District mapping (comprehensive California ZIPs)
-        const defaultZipDistrictMap = {
-            // District 8 - Ashby (Sacramento area)
-            '95814': '8', '95815': '8', '95816': '8', '95817': '8', '95818': '8', '95819': '8',
-            '95820': '8', '95821': '8', '95822': '8', '95823': '8', '95824': '8', '95825': '8',
-            '95826': '8', '95827': '8', '95828': '8', '95829': '8', '95830': '8', '95831': '8',
-            '95832': '8', '95833': '8', '95834': '8', '95835': '8', '95836': '8', '95837': '8',
-            '95838': '8', '95841': '8', '95842': '8', '95843': '8', '95851': '8', '95852': '8',
-            '95860': '8', '95864': '8', '95865': '8', '95866': '8', '95867': '8',
-            '95608': '8', '95610': '8', '95621': '8', '95624': '8', '95628': '8', '95630': '8',
-            '95632': '8', '95638': '8', '95640': '8', '95648': '8', '95655': '8', '95658': '8',
-            '95660': '8', '95670': '8', '95673': '8', '95678': '8', '95683': '8', '95690': '8',
-            '95691': '8', '95741': '8', '95742': '8', '95757': '8', '95758': '8', '95759': '8',
-            
-            // District 11 - Wiener (San Francisco)
-            '94102': '11', '94103': '11', '94104': '11', '94105': '11', '94107': '11', '94108': '11',
-            '94109': '11', '94110': '11', '94111': '11', '94112': '11', '94114': '11', '94115': '11',
-            '94116': '11', '94117': '11', '94118': '11', '94119': '11', '94120': '11', '94121': '11',
-            '94122': '11', '94123': '11', '94124': '11', '94125': '11', '94126': '11', '94127': '11',
-            '94128': '11', '94129': '11', '94130': '11', '94131': '11', '94132': '11', '94133': '11',
-            '94134': '11', '94140': '11', '94141': '11', '94142': '11', '94143': '11', '94144': '11',
-            '94145': '11', '94146': '11', '94147': '11', '94158': '11', '94159': '11', '94160': '11',
-            '94161': '11', '94163': '11', '94164': '11', '94172': '11', '94177': '11', '94188': '11',
-            
-            // District 14 - Cervantes (Riverside) and Grayson (Contra Costa)
-            '92501': '14', '92502': '14', '92503': '14', '92504': '14', '92505': '14', '92506': '14',
-            '92507': '14', '92508': '14', '92509': '14', '92513': '14', '92514': '14', '92515': '14',
-            '92516': '14', '92517': '14', '92518': '14', '92519': '14', '92521': '14', '92522': '14',
-            // Contra Costa for Grayson
-            '94505': '14', '94507': '14', '94509': '14', '94511': '14', '94513': '14', '94517': '14',
-            '94518': '14', '94519': '14', '94520': '14', '94521': '14', '94523': '14', '94524': '14',
-            '94525': '14', '94526': '14', '94527': '14', '94528': '14', '94529': '14', '94530': '14',
-            '94531': '14', '94548': '14', '94561': '14', '94565': '14', '94569': '14', '94570': '14',
-            '94571': '14', '94572': '14', '94582': '14', '94583': '14', '94596': '14', '94597': '14',
-            '94598': '14', '94801': '14', '94803': '14', '94804': '14', '94805': '14', '94806': '14',
-            
-            // District 15 - Cortese (Santa Clara)
-            '95002': '15', '95008': '15', '95009': '15', '95013': '15', '95014': '15', '95020': '15',
-            '95021': '15', '95023': '15', '95030': '15', '95032': '15', '95033': '15', '95035': '15',
-            '95036': '15', '95037': '15', '95046': '15', '95050': '15', '95051': '15', '95053': '15',
-            '95054': '15', '95055': '15', '95056': '15', '95070': '15', '95071': '15', '95110': '15',
-            '95111': '15', '95112': '15', '95113': '15', '95116': '15', '95117': '15', '95118': '15',
-            '95119': '15', '95120': '15', '95121': '15', '95122': '15', '95123': '15', '95124': '15',
-            '95125': '15', '95126': '15', '95127': '15', '95128': '15', '95129': '15', '95130': '15',
-            '95131': '15', '95132': '15', '95133': '15', '95134': '15', '95135': '15', '95136': '15',
-            '95138': '15', '95139': '15', '95140': '15', '95141': '15', '95148': '15', '95149': '15',
-            '95150': '15', '95151': '15', '95152': '15', '95153': '15', '95154': '15', '95155': '15',
-            '95156': '15', '95157': '15', '95158': '15', '95159': '15', '95160': '15', '95161': '15',
-            '95164': '15', '95170': '15',
-            
-            // District 16 - Hurtado (Fresno, Kern)
-            '93291': '16', '93292': '16', '93301': '16', '93304': '16', '93305': '16', '93306': '16',
-            '93307': '16', '93308': '16', '93309': '16', '93311': '16', '93312': '16', '93313': '16',
-            '93314': '16', '93380': '16', '93383': '16', '93387': '16', '93388': '16', '93389': '16',
-            '93611': '16', '93612': '16', '93613': '16', '93619': '16', '93657': '16', '93662': '16',
-            '93701': '16', '93702': '16', '93703': '16', '93704': '16', '93705': '16', '93706': '16',
-            '93710': '16', '93711': '16', '93720': '16', '93721': '16', '93722': '16', '93723': '16',
-            '93724': '16', '93725': '16', '93726': '16', '93727': '16', '93728': '16', '93730': '16',
-            
-            // District 18 - Padilla (San Diego coastal)
-            '91901': '18', '91902': '18', '91905': '18', '91906': '18', '91910': '18', '91911': '18',
-            '91913': '18', '91914': '18', '91915': '18', '91916': '18', '91917': '18', '91921': '18',
-            '91931': '18', '91932': '18', '91935': '18', '91941': '18', '91942': '18', '91945': '18',
-            '91950': '18', '91963': '18', '91977': '18', '91978': '18', '92004': '18', '92007': '18',
-            '92008': '18', '92009': '18', '92010': '18', '92011': '18', '92013': '18', '92014': '18',
-            '92019': '18', '92020': '18', '92021': '18', '92024': '18', '92025': '18', '92026': '18',
-            '92027': '18', '92028': '18', '92029': '18', '92036': '18', '92037': '18', '92040': '18',
-            '92054': '18', '92055': '18', '92056': '18', '92057': '18', '92058': '18', '92059': '18',
-            '92061': '18', '92064': '18', '92065': '18', '92066': '18', '92067': '18', '92068': '18',
-            '92069': '18', '92070': '18', '92071': '18', '92075': '18', '92078': '18', '92082': '18',
-            '92083': '18', '92084': '18', '92086': '18', '92091': '18', '92092': '18', '92093': '18',
-            '92101': '18', '92102': '18', '92103': '18', '92104': '18', '92105': '18', '92108': '18',
-            '92109': '18', '92110': '18', '92111': '18', '92113': '18', '92114': '18', '92115': '18',
-            '92116': '18', '92117': '18', '92118': '18', '92119': '18', '92120': '18', '92123': '18',
-            '92126': '18', '92131': '18', '92132': '18', '92136': '18', '92139': '18', '92140': '18',
-            '92154': '18', '92173': '18',
-            
-            // District 19 - Limón (Santa Barbara, Ventura)
-            '91301': '19', '91302': '19', '91320': '19', '91361': '19', '91362': '19', '91377': '19',
-            '93001': '19', '93003': '19', '93004': '19', '93010': '19', '93012': '19', '93013': '19',
-            '93015': '19', '93020': '19', '93021': '19', '93022': '19', '93023': '19', '93024': '19',
-            '93030': '19', '93033': '19', '93035': '19', '93036': '19', '93040': '19', '93041': '19',
-            '93042': '19', '93043': '19', '93044': '19', '93060': '19', '93063': '19', '93065': '19',
-            '93101': '19', '93102': '19', '93103': '19', '93105': '19', '93108': '19', '93109': '19',
-            '93110': '19', '93111': '19', '93117': '19', '93120': '19', '93121': '19', '93130': '19',
-            
-            // District 20 - Menjivar (San Fernando Valley)
-            '91040': '20', '91042': '20', '91103': '20', '91302': '20', '91303': '20', '91304': '20',
-            '91306': '20', '91307': '20', '91311': '20', '91316': '20', '91324': '20', '91325': '20',
-            '91326': '20', '91331': '20', '91335': '20', '91340': '20', '91342': '20', '91343': '20',
-            '91344': '20', '91345': '20', '91352': '20', '91401': '20', '91402': '20', '91403': '20',
-            '91405': '20', '91406': '20', '91411': '20', '91423': '20', '91436': '20', '91502': '20',
-            
-            // District 22 - Rubio (San Gabriel Valley)
-            '91702': '22', '91706': '22', '91711': '22', '91722': '22', '91723': '22', '91724': '22',
-            '91731': '22', '91732': '22', '91733': '22', '91740': '22', '91741': '22', '91745': '22',
-            '91746': '22', '91748': '22', '91750': '22', '91754': '22', '91755': '22', '91765': '22',
-            '91766': '22', '91767': '22', '91768': '22', '91770': '22', '91773': '22', '91775': '22',
-            '91776': '22', '91780': '22', '91784': '22', '91789': '22', '91790': '22', '91791': '22',
-            '91792': '22', '91801': '22', '91803': '22',
-            
-            // District 25 - Pérez (East LA)
-            '90001': '25', '90002': '25', '90003': '25', '90011': '25', '90037': '25', '90044': '25',
-            '90058': '25', '90059': '25', '90061': '25', '90220': '25', '90221': '25', '90222': '25',
-            '90247': '25', '90248': '25', '90255': '25', '90262': '25', '90270': '25', '90280': '25',
-            '90723': '25', '90745': '25', '90746': '25', '90747': '25', '90749': '25',
-            
-            // District 26 - Allen (South Bay LA)
-            '90210': '26', '90212': '26', '90230': '26', '90232': '26', '90247': '26', '90248': '26',
-            '90272': '26', '90290': '26', '90402': '26', '90405': '26', '90064': '26', '90025': '26',
-            '90034': '26', '90035': '26', '90036': '26', '90038': '26', '90046': '26', '90048': '26',
-            '90066': '26', '90067': '26', '90077': '26', '90089': '26', '90094': '26', '90095': '26',
-            
-            // District 27 - Stern (Santa Monica, West LA)
-            '90001': '27', '90002': '27', '90003': '27', '90008': '27', '90011': '27', '90016': '27',
-            '90018': '27', '90019': '27', '90037': '27', '90043': '27', '90044': '27', '90047': '27',
-            '90056': '27', '90058': '27', '90059': '27', '90061': '27', '90062': '27', '90089': '27',
-            '90230': '27', '90232': '27', '90247': '27', '90248': '27', '90272': '27', '90290': '27',
-            '90402': '27', '90403': '27', '90404': '27', '90405': '27',
-            
-            // District 30 - Archuleta (East LA County)
-            '90022': '30', '90023': '30', '90031': '30', '90032': '30', '90033': '30', '90039': '30',
-            '90040': '30', '90041': '30', '90042': '30', '90063': '30', '90065': '30', '90091': '30',
-            '90255': '30', '90262': '30', '90706': '30', '90712': '30', '90713': '30', '90715': '30',
-            '90716': '30', '90723': '30', '91001': '30', '91006': '30', '91007': '30', '91010': '30',
-            '91011': '30', '91016': '30', '91017': '30', '91030': '30', '91031': '30', '91101': '30',
-            '91103': '30', '91104': '30', '91105': '30', '91106': '30', '91107': '30', '91108': '30',
-            
-            // District 31 - Reyes (San Bernardino)
-            '92301': '31', '92305': '31', '92307': '31', '92308': '31', '92313': '31', '92314': '31',
-            '92315': '31', '92316': '31', '92317': '31', '92318': '31', '92321': '31', '92322': '31',
-            '92324': '31', '92325': '31', '92335': '31', '92336': '31', '92337': '31', '92338': '31',
-            '92339': '31', '92340': '31', '92341': '31', '92342': '31', '92344': '31', '92345': '31',
-            '92346': '31', '92352': '31', '92354': '31', '92356': '31', '92358': '31', '92359': '31',
-            '92368': '31', '92369': '31', '92371': '31', '92372': '31', '92373': '31', '92374': '31',
-            '92375': '31', '92376': '31', '92377': '31', '92378': '31', '92382': '31', '92385': '31',
-            '92386': '31', '92391': '31', '92394': '31', '92397': '31', '92399': '31', '92401': '31',
-            '92402': '31', '92403': '31', '92404': '31', '92405': '31', '92406': '31', '92407': '31',
-            '92408': '31', '92410': '31', '92411': '31',
-            
-            // District 34 - Umberg (Orange County)
-            '90620': '34', '90621': '34', '90622': '34', '90623': '34', '90630': '34', '90631': '34',
-            '90632': '34', '90633': '34', '90680': '34', '90720': '34', '90721': '34', '90740': '34',
-            '92602': '34', '92604': '34', '92606': '34', '92612': '34', '92614': '34', '92615': '34',
-            '92618': '34', '92620': '34', '92624': '34', '92625': '34', '92626': '34', '92627': '34',
-            '92646': '34', '92647': '34', '92648': '34', '92649': '34', '92655': '34', '92660': '34',
-            '92661': '34', '92662': '34', '92663': '34', '92672': '34', '92673': '34', '92675': '34',
-            '92676': '34', '92677': '34', '92678': '34', '92679': '34', '92684': '34', '92685': '34',
-            '92688': '34', '92690': '34', '92691': '34', '92692': '34', '92693': '34', '92701': '34',
-            '92703': '34', '92704': '34', '92705': '34', '92706': '34', '92707': '34', '92708': '34',
-            '92780': '34', '92782': '34', '92799': '34', '92801': '34', '92802': '34', '92804': '34',
-            '92805': '34', '92806': '34', '92807': '34', '92808': '34', '92821': '34', '92831': '34',
-            '92832': '34', '92833': '34', '92835': '34', '92840': '34', '92841': '34', '92843': '34',
-            '92844': '34', '92845': '34', '92861': '34', '92866': '34', '92867': '34', '92868': '34',
-            '92869': '34', '92870': '34', '92886': '34', '92887': '34',
-            
-            // District 38 - Blakespear (North County San Diego)
-            '92008': '38', '92009': '38', '92010': '38', '92011': '38', '92013': '38', '92014': '38',
-            '92019': '38', '92024': '38', '92025': '38', '92026': '38', '92027': '38', '92029': '38',
-            '92037': '38', '92054': '38', '92055': '38', '92056': '38', '92057': '38', '92058': '38',
-            '92064': '38', '92065': '38', '92066': '38', '92067': '38', '92068': '38', '92069': '38',
-            '92075': '38', '92078': '38', '92082': '38', '92083': '38', '92084': '38', '92086': '38',
-            '92091': '38', '92092': '38', '92093': '38', '92127': '38', '92128': '38', '92129': '38',
-            '92130': '38',
-            
-            // District 5 - McNerney (San Joaquin, Solano)
-            '94510': '5', '94512': '5', '94533': '5', '94534': '5', '94535': '5', '94558': '5',
-            '94561': '5', '94565': '5', '94569': '5', '94571': '5', '94585': '5', '94590': '5',
-            '94591': '5', '94592': '5', '94599': '5', '95202': '5', '95203': '5', '95204': '5',
-            '95205': '5', '95206': '5', '95207': '5', '95208': '5', '95209': '5', '95210': '5',
-            '95211': '5', '95212': '5', '95215': '5', '95219': '5', '95220': '5', '95231': '5',
-            
-            // District 12 - Caballero (Merced, Stanislaus)
-            '93610': '12', '93620': '12', '93635': '12', '93637': '12', '93638': '12', '93654': '12',
-            '95301': '12', '95303': '12', '95307': '12', '95315': '12', '95317': '12', '95322': '12',
-            '95324': '12', '95326': '12', '95330': '12', '95333': '12', '95334': '12', '95340': '12',
-            '95341': '12', '95348': '12', '95351': '12', '95354': '12', '95355': '12', '95356': '12',
-            '95357': '12', '95358': '12', '95360': '12', '95361': '12', '95363': '12', '95365': '12',
-            '95367': '12', '95368': '12', '95374': '12', '95380': '12', '95381': '12', '95382': '12',
-            
-            // District 2 - McGuire (North Coast)
-            '95401': '2', '95403': '2', '95404': '2', '95405': '2', '95407': '2', '95410': '2',
-            '95412': '2', '95415': '2', '95417': '2', '95419': '2', '95421': '2', '95422': '2',
-            '95425': '2', '95427': '2', '95428': '2', '95430': '2', '95432': '2', '95436': '2',
-            '95437': '2', '95441': '2', '95442': '2', '95443': '2', '95444': '2', '95445': '2',
-            '95446': '2', '95448': '2', '95449': '2', '95450': '2', '95451': '2', '95452': '2',
-            '95453': '2', '95454': '2', '95456': '2', '95457': '2', '95458': '2', '95459': '2',
-            '95460': '2', '95461': '2', '95462': '2', '95463': '2', '95466': '2', '95468': '2',
-            '95469': '2', '95470': '2', '95471': '2', '95472': '2', '95476': '2', '95482': '2',
-            '95485': '2', '95488': '2', '95490': '2', '95492': '2', '95493': '2', '95494': '2',
-            '95501': '2', '95503': '2', '95511': '2', '95514': '2', '95519': '2', '95521': '2',
-            '95524': '2', '95525': '2', '95528': '2', '95531': '2', '95536': '2', '95540': '2',
-            '95542': '2', '95543': '2', '95545': '2', '95546': '2', '95547': '2', '95548': '2',
-            '95549': '2', '95550': '2', '95551': '2', '95554': '2', '95555': '2', '95556': '2',
-            '95558': '2', '95560': '2', '95562': '2', '95563': '2', '95564': '2', '95565': '2',
-            '95567': '2', '95568': '2', '95569': '2', '95570': '2', '95571': '2', '95573': '2',
-            
-            // Default fallback
-            'default': null
-        };
-        let zipDistrictMap = Object.assign({}, defaultZipDistrictMap);
-
-
-        
-        let selectedSenator = null;
+        let assemblyMembers = [];
+        let senators = [];
+        let assemblyZipMap = {};
+        let senateZipMap = {};
+        let matchedAssembly = null;
         let matchedSenator = null;
+        let dataReady = false;
+
         const isEmbeddedView = (() => { try { return window.self !== window.top; } catch (e) { return true; }})();
         const ua = navigator.userAgent || '';
         const isWeChat = /MicroMessenger/i.test(ua);
-        const isX = /Twitter|TwitterForiPhone|TwitterForAndroid/i.test(ua); // UA only to avoid desktop referrers
+        const isX = /Twitter|TwitterForiPhone|TwitterForAndroid/i.test(ua);
         const embeddedMode = isEmbeddedView || isWeChat || isX;
 
-        // Email Template (single)
-        const baseTemplate = `Dear Senator [SENATOR_NAME] and [COMMITTEE_NAME] members,
+        const baseTemplate = `Dear Assemblymember [ASSEMBLY_NAME] and Senator [SENATOR_NAME],
 
-ACA-7 is a direct threat to California's constitutional ban on racial and sex discrimination.
+I am writing as your constituent in support of the CA Anti-Crime Open Letter, "A Call for Meaningful Criminal Justice Reform and Stronger Public Safety," addressed to Governor-elect Xavier Becerra and the 2027–28 California Legislature.
 
-This legislation would allow schools, colleges, and universities to discriminate and grant preferential treatment based on race or sex—undermining decades of progress toward equal treatment under the law.
+The letter asks for four priorities: make accountability more certain by funding and recruiting more officers and solving more violent crimes; look closely at serious violence by young people, including lowering the transfer age to 11 in cases of death or serious injury, with due process protections; make victims' rights work in practice under Marsy's Law; and fully fund Proposition 36 as voters directed.
 
-California voters spoke clearly in 2020 when they rejected Prop 16. They don't want discrimination, and they are tired of having to fight their legislators on this.
+Please read the letter, support public hearings in 2027, and act on these priorities. Californians deserve safer communities and a justice system that holds people accountable while treating victims with dignity.
 
-Please vote NO on ACA-7!
+The full letter is here: https://erfapac.com/ca-anti-crime-open-letter/
 
 Respectfully,
 
 [YOUR_NAME]
 [YOUR_ADDRESS]`;
 
-        
-        const applyEmbeddedMode = () => {
-            const root = document.querySelector('.aca7-inline-wrapper');
-            if (root) root.setAttribute('data-embedded', embeddedMode ? '1' : '0');
-            const disableForm = isWeChat || isX;
-            const form = document.getElementById('emailForm');
-            if (form) {
-                form.querySelectorAll('input, textarea, button, select').forEach(el => {
-                    if (el.id === 'statsToggleBtn') {
-                        el.disabled = false;
-                        return;
-                    }
-                    el.disabled = disableForm;
-                });
-            }
-            const note = document.getElementById('openInBrowser');
-            if (note) {
-                const showNote = embeddedMode || isX;
-                note.style.display = showNote ? 'block' : 'none';
-                note.textContent = isWeChat
-                    ? '重要提示：您正在使用的微信浏览器不支持本页面操作, 请长按并复制下面的链接，然后在系统浏览器中打开以正确操作（页面按钮已经被禁用）。'
-                    : '🛑 Important: Detected an in-app browser. Please open this page link in your system browser.';
-            }
-            const linkNote = document.getElementById('openInBrowserLink');
-            if (linkNote) {
-                const showLink = embeddedMode || isX;
-                linkNote.style.display = showLink ? 'block' : 'none';
-                if (isWeChat) {
-                    linkNote.innerHTML = '<div style="color:#175cd3; font-weight:700; margin-bottom:6px;">ℹ️ 当前页面链接</div><div>' + window.location.href.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</div>';
-                } else {
-                    linkNote.innerHTML = '<div style="color:#175cd3; font-weight:700; margin-bottom:6px;">ℹ️ Current Page Link</div><div>' + window.location.href.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</div>';
+        const debug = {
+            enabled: new URLSearchParams(window.location.search).get('debug') === 'on',
+            log: function(step, message) {
+                const entry = `[${new Date().toLocaleTimeString()}] ${step}: ${message}`;
+                if (window.console) console.log(entry);
+                if (this.enabled) {
+                    const panel = document.getElementById('debugPanel');
+                    const log = document.getElementById('debugLog');
+                    if (panel && log) { panel.style.display = 'block'; log.value += entry + '\n'; }
                 }
             }
-            const status = document.getElementById('embedStatus');
-            if (status) status.textContent = (embeddedMode || isX)
-                ? ''
-                : '';
         };
 
-        // Initialize
-        applyEmbeddedMode();
-        document.getElementById('emailBody').value = baseTemplate;
-        
-                        function validateFields() {
+        const applyEmbeddedMode = () => {
+            const disableForm = isWeChat || isX;
+            const form = document.getElementById('emailForm');
+            if (form && disableForm) {
+                form.querySelectorAll('input, textarea, select, button').forEach(el => { el.disabled = true; });
+            }
+            const note = document.getElementById('openInBrowser');
+            if (note) note.style.display = embeddedMode ? 'block' : 'none';
+            const linkNote = document.getElementById('openInBrowserLink');
+            if (linkNote && embeddedMode) {
+                linkNote.style.display = 'block';
+                linkNote.textContent = 'Open this page in your browser: ' + window.location.href;
+            }
+        };
+
+        function validateFields() {
             const yourName = document.getElementById('yourName').value.trim();
             const yourEmail = document.getElementById('yourEmail').value.trim();
             const street = document.getElementById('streetAddress').value.trim();
@@ -566,27 +206,25 @@ Respectfully,
             return { yourName, yourEmail, street, city, zip };
         }
 
+        function greetingName(person, placeholder) {
+            if (!person || person.name === 'Vacant') return placeholder;
+            return person.lastName || person.name.split(' ').slice(-1)[0];
+        }
+
         function updateTemplate() {
-            let body = baseTemplate;
             const name = document.getElementById('yourName').value || '[YOUR_NAME]';
             const street = document.getElementById('streetAddress').value || '';
             const city = document.getElementById('city').value || '';
             const zip = document.getElementById('zip').value || '';
-            const fullAddr = [street, city, zip].filter(Boolean).join(', ');
-            const senName = matchedSenator ? matchedSenator.name.split(' ').slice(-1)[0] : '[SENATOR_NAME]';
-            body = body.replace(/\[YOUR_NAME\]/g, name).replace(/\[YOUR_ADDRESS\]/g, fullAddr || '[YOUR_ADDRESS]').replace(/\[SENATOR_NAME\]/g, senName).replace(/\[COMMITTEE_NAME\]/g, targetCommitteeName);
+            const fullAddr = [street, city, zip ? `CA ${zip}` : ''].filter(Boolean).join(', ');
+            let body = baseTemplate;
+            body = body.replace(/\[ASSEMBLY_NAME\]/g, greetingName(matchedAssembly, '[ASSEMBLY_NAME]'))
+                       .replace(/\[SENATOR_NAME\]/g, greetingName(matchedSenator, '[SENATOR_NAME]'))
+                       .replace(/\[YOUR_NAME\]/g, name)
+                       .replace(/\[YOUR_ADDRESS\]/g, fullAddr || '[YOUR_ADDRESS]');
             document.getElementById('emailBody').value = body;
         }
 
-        function updateHeadline() {
-            const headline = document.getElementById('headlineText');
-            if (!headline) return;
-            const committee = (targetCommitteeName || '').trim();
-            headline.textContent = committee
-                ? `Email Your Senator and the ${committee} to Oppose ACA-7 Now!`
-                : 'Email Your Senator to Oppose ACA-7 Now!';
-        }
-        
         function appendRecipientEmail(recipients, seen, email) {
             if (!email) return;
             const normalized = email.trim();
@@ -597,783 +235,232 @@ Respectfully,
             recipients.push(normalized);
         }
 
-        function appendSenatorRecipients(recipients, seen, senator) {
-            if (!senator) return;
-            appendRecipientEmail(recipients, seen, senator.email);
-            appendRecipientEmail(recipients, seen, senator.assistant);
-        }
-
-        function buildToList(senator) {
+        function buildToList() {
             const recipients = [];
             const seen = new Set();
-            appendSenatorRecipients(recipients, seen, senator);
-            (targetCommitteeSenators && targetCommitteeSenators.length ? targetCommitteeSenators : defaultTargetCommittee)
-                .forEach(s => appendSenatorRecipients(recipients, seen, s));
-            (targetCommitteeStaffEmails && targetCommitteeStaffEmails.length ? targetCommitteeStaffEmails : [])
-                .forEach(email => appendRecipientEmail(recipients, seen, email));
+            if (matchedAssembly) appendRecipientEmail(recipients, seen, matchedAssembly.email);
+            if (matchedSenator) {
+                appendRecipientEmail(recipients, seen, matchedSenator.email);
+                appendRecipientEmail(recipients, seen, matchedSenator.assistant);
+            }
             return recipients.join(',');
         }
 
-        function formatRecipientList(value, label) {
-            const items = value ? value.split(',').filter(Boolean) : [];
-            return items.length > 6 ? `${items.length} ${label}` : items.join(', ');
-        }
-
-        // Build existing BCC list.
-        function buildTargetedBCC(excludeDistrict) {
-            const limited = (bccSenators && bccSenators.length ? bccSenators : defaultSenators).slice(0, 20);
-            const bccArray = limited.flatMap(s => {
-                if (excludeDistrict && s.district === excludeDistrict) return [];
-                const arr = [s.email];
-                if (s.assistant) arr.push(s.assistant);
-                return arr;
-            });
-            return bccArray.join(',');
-        }
-
-        // Debug logging
-        const debug = {
-            enabled: new URLSearchParams(window.location.search).get('debug') === 'on',
-            logs: [],
-            log: function(step, message) {
-                const timestamp = new Date().toLocaleTimeString();
-                const entry = `[${timestamp}] ${step}: ${message}`;
-                this.logs.push(entry);
-                if (this.enabled && document.getElementById('debugLog')) {
-                    document.getElementById('debugLog').value = this.logs.join('\n');
-                    document.getElementById('debugPanel').style.display = 'block';
-                }
-            },
-            clear: function() {
-                this.logs = [];
-                if (document.getElementById('debugLog')) {
-                    document.getElementById('debugLog').value = '';
-                }
-            }
-        };
-        
-        // Initialize debug panel visibility
-        if (debug.enabled) {
-            document.getElementById('debugPanel').style.display = 'block';
-        }
-        
-        const GOOGLE_MAPS_API_KEY = 'AIzaSyByg4sXB7I7KwuVoocEPE3aPnY9CDbS-O0';
-        const NORTH_CA_LAT_SPLIT = 38.4;
-        const CENTRAL_CA_LAT_SPLIT = 35.6;
-        let northMapInstance = null;
-        let centralMapInstance = null;
-        let southMapInstance = null;
-        let drilldownMapInstance = null;
-        let northMapMarkers = [];
-        let centralMapMarkers = [];
-        let southMapMarkers = [];
-        let drilldownMapMarkers = [];
-        let mapsApiPromise = null;
-        let geocoder = null;
-        let locationResolutionCache = new Map();
-        let currentMapView = { mode: 'senators', senator: null };
-
-        function normalizeLocationLabel(item) {
-            const city = typeof item.city === 'string' ? item.city.trim() : '';
-            const zip = typeof item.zip === 'string' || typeof item.zip === 'number' ? String(item.zip).trim() : '';
-            if (city && zip) return `${city}, CA ${zip}`;
-            if (zip) return `CA ${zip}`;
-            if (city) return `${city}, CA`;
-            return '';
-        }
-
-        function loadGoogleMapsApi() {
-            if (window.google?.maps) return Promise.resolve(window.google.maps);
-            if (mapsApiPromise) return mapsApiPromise;
-            mapsApiPromise = new Promise((resolve, reject) => {
-                const script = document.createElement('script');
-                script.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(GOOGLE_MAPS_API_KEY)}`;
-                script.async = true;
-                script.defer = true;
-                script.onload = () => resolve(window.google.maps);
-                script.onerror = () => reject(new Error('Failed to load Google Maps API'));
-                document.head.appendChild(script);
-            });
-            return mapsApiPromise;
-        }
-
-        async function resolveLocation(location) {
-            const city = typeof location.city === 'string' ? location.city.trim() : '';
-            const zip = typeof location.zip === 'string' || typeof location.zip === 'number' ? String(location.zip).trim() : '';
-            const cacheKey = `${city.toLowerCase()}|${zip}`;
-            if (locationResolutionCache.has(cacheKey)) {
-                return { ...locationResolutionCache.get(cacheKey), ...location };
-            }
-
-            const address = normalizeLocationLabel(location);
-            if (!address) return null;
-
-            if (zip) {
-                const response = await fetch(`https://api.zippopotam.us/us/${encodeURIComponent(zip)}`);
-                if (response.ok) {
-                    const data = await response.json();
-                    const place = Array.isArray(data.places) ? data.places[0] : null;
-                    const stateAbbr = place && typeof place['state abbreviation'] === 'string' ? place['state abbreviation'].trim().toUpperCase() : '';
-                    if (stateAbbr && stateAbbr !== 'CA') {
-                        locationResolutionCache.set(cacheKey, null);
-                        return null;
-                    }
-                    const lat = place ? Number(place.latitude) : NaN;
-                    const lng = place ? Number(place.longitude) : NaN;
-                    if (Number.isFinite(lat) && Number.isFinite(lng)) {
-                        const resolved = {
-                            address: city ? `${city}, CA ${zip}` : `${place['place name'] || 'CA'} ${zip}`,
-                            lat,
-                            lng,
-                            source: 'zip'
-                        };
-                        locationResolutionCache.set(cacheKey, resolved);
-                        return { ...location, ...resolved };
-                    }
-                }
-            }
-
-            if (!geocoder) geocoder = new google.maps.Geocoder();
-            return new Promise((resolve, reject) => {
-                geocoder.geocode({ address }, (results, status) => {
-                    if (status === 'OK' && results && results[0]) {
-                        const result = results[0];
-                        const components = Array.isArray(result.address_components) ? result.address_components : [];
-                        const stateComponent = components.find((component) => Array.isArray(component.types) && component.types.includes('administrative_area_level_1'));
-                        const stateAbbr = stateComponent && typeof stateComponent.short_name === 'string' ? stateComponent.short_name.trim().toUpperCase() : '';
-                        if (stateAbbr && stateAbbr !== 'CA') {
-                            locationResolutionCache.set(cacheKey, null);
-                            resolve(null);
-                            return;
-                        }
-                        const resolved = {
-                            address,
-                            lat: result.geometry.location.lat(),
-                            lng: result.geometry.location.lng(),
-                            source: 'geocoder'
-                        };
-                        locationResolutionCache.set(cacheKey, resolved);
-                        resolve({ ...location, ...resolved });
-                        return;
-                    }
-                    reject(new Error(`${address}: ${status}`));
-                });
-            });
-        }
-
-        function getSenatorAggregates(data) {
-            if (data?.senators && typeof data.senators === 'object') {
-                return Object.values(data.senators)
-                    .map((entry) => ({
-                        name: entry.name || 'Unknown Senator',
-                        count: Number(entry.count) || 0,
-                        firstSent: entry.firstSent || null,
-                        lastSent: entry.lastSent || null,
-                        locations: Object.values(entry.locations || {}).map((loc) => ({
-                            city: typeof loc.city === 'string' ? loc.city : '',
-                            zip: typeof loc.zip === 'string' || typeof loc.zip === 'number' ? String(loc.zip) : '',
-                            count: Number(loc.count) || 0,
-                            firstSent: loc.firstSent || null,
-                            lastSent: loc.lastSent || null
-                        })).filter((loc) => loc.city || loc.zip)
-                    }))
-                    .filter((entry) => entry.locations.length > 0)
-                    .sort((a, b) => b.count - a.count);
-            }
-
-            const grouped = new Map();
-            const recentSends = Array.isArray(data?.recentSends) ? data.recentSends : [];
-            for (const item of recentSends) {
-                const senator = typeof item.senator === 'string' ? item.senator.trim() : 'Unknown Senator';
-                const city = typeof item.city === 'string' ? item.city.trim() : '';
-                const zip = typeof item.zip === 'string' || typeof item.zip === 'number' ? String(item.zip).trim() : '';
-                if (!city && !zip) continue;
-                if (!grouped.has(senator)) grouped.set(senator, { name: senator, count: 0, firstSent: item.time || null, lastSent: item.time || null, locations: new Map() });
-                const senatorEntry = grouped.get(senator);
-                senatorEntry.count += 1;
-                if (!senatorEntry.firstSent || (item.time && item.time < senatorEntry.firstSent)) senatorEntry.firstSent = item.time;
-                if (!senatorEntry.lastSent || (item.time && item.time > senatorEntry.lastSent)) senatorEntry.lastSent = item.time;
-                const locKey = `${city.toLowerCase()}|${zip}`;
-                if (!senatorEntry.locations.has(locKey)) senatorEntry.locations.set(locKey, { city, zip, count: 0, firstSent: item.time || null, lastSent: item.time || null });
-                const loc = senatorEntry.locations.get(locKey);
-                loc.count += 1;
-                if (!loc.firstSent || (item.time && item.time < loc.firstSent)) loc.firstSent = item.time;
-                if (!loc.lastSent || (item.time && item.time > loc.lastSent)) loc.lastSent = item.time;
-            }
-            return Array.from(grouped.values()).map((entry) => ({ ...entry, locations: Array.from(entry.locations.values()) })).sort((a,b)=>b.count-a.count);
-        }
-
-        async function resolveSenatorAggregates(data) {
-            const senators = getSenatorAggregates(data);
-            const resolvedSenators = [];
-            for (const senator of senators) {
-                const settled = await Promise.allSettled(senator.locations.map(resolveLocation));
-                const resolvedLocations = settled.filter(x => x.status === 'fulfilled' && x.value && Number.isFinite(x.value.lat) && Number.isFinite(x.value.lng)).map(x => x.value);
-                if (!resolvedLocations.length) continue;
-                const totalCount = resolvedLocations.reduce((sum, loc) => sum + (loc.count || 0), 0);
-                const weightedLat = resolvedLocations.reduce((sum, loc) => sum + (loc.lat * (loc.count || 1)), 0) / Math.max(totalCount, 1);
-                const weightedLng = resolvedLocations.reduce((sum, loc) => sum + (loc.lng * (loc.count || 1)), 0) / Math.max(totalCount, 1);
-                resolvedSenators.push({
-                    name: senator.name,
-                    count: totalCount,
-                    firstSent: senator.firstSent,
-                    lastSent: senator.lastSent,
-                    lat: weightedLat,
-                    lng: weightedLng,
-                    source: 'aggregate',
-                    locations: resolvedLocations.sort((a,b)=>b.count-a.count)
-                });
-            }
-            return resolvedSenators.sort((a,b)=>b.count-a.count);
-        }
-
-        function createPersistentMarkerLabel(map, item, clickHandler = null) {
-            const isSenator = Boolean(item.name);
-            const labelText = isSenator
-                ? (() => {
-                    const nameWithoutTitle = item.name.replace(/^Senator\s+/i, '').trim();
-                    const parts = nameWithoutTitle.split(/\s+/).filter(Boolean);
-                    const lastName = parts.length ? parts[parts.length - 1] : nameWithoutTitle;
-                    return `Senator ${lastName}: ${item.count || 1}`;
-                })()
-                : `ZIP ${item.zip || item.address}: ${item.count || 1}`;
-            class MarkerLabelOverlay extends google.maps.OverlayView {
-                constructor(position, text, clickHandler) {
-                    super();
-                    this.position = position;
-                    this.text = text;
-                    this.clickHandler = clickHandler;
-                    this.div = null;
-                }
-                onAdd() {
-                    const div = document.createElement('div');
-                    div.style.position = 'absolute';
-                    div.style.transform = 'translate(-50%, -125%)';
-                    div.style.background = 'rgba(255,255,255,0.98)';
-                    div.style.border = '2px solid #93c5fd';
-                    div.style.borderRadius = '10px';
-                    div.style.padding = '5px 10px';
-                    div.style.font = "700 12px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif";
-                    div.style.color = '#174ea6';
-                    div.style.boxShadow = '0 2px 8px rgba(0,0,0,0.18)';
-                    div.style.whiteSpace = 'nowrap';
-                    div.style.pointerEvents = this.clickHandler ? 'auto' : 'none';
-                    div.style.cursor = this.clickHandler ? 'pointer' : 'default';
-                    div.textContent = this.text;
-                    if (this.clickHandler) {
-                        div.addEventListener('click', (event) => {
-                            event.preventDefault();
-                            event.stopPropagation();
-                            this.clickHandler();
-                        });
-                    }
-                    this.div = div;
-                    const panes = this.getPanes();
-                    (this.clickHandler ? panes.overlayMouseTarget : panes.overlayLayer).appendChild(div);
-                }
-                draw() {
-                    if (!this.div) return;
-                    const projection = this.getProjection();
-                    const point = projection.fromLatLngToDivPixel(new google.maps.LatLng(this.position.lat, this.position.lng));
-                    if (!point) return;
-                    this.div.style.left = `${point.x}px`;
-                    this.div.style.top = `${point.y}px`;
-                }
-                onRemove() {
-                    if (this.div && this.div.parentNode) this.div.parentNode.removeChild(this.div);
-                    this.div = null;
-                }
-            }
-            const overlay = new MarkerLabelOverlay({ lat: item.lat, lng: item.lng }, labelText, clickHandler);
-            overlay.setMap(map);
-            return overlay;
-        }
-
-        function createMarkerForMap(map, item, clickHandler = null) {
-            const count = item.count || 1;
-            const isSenator = Boolean(item.name);
-            const title = isSenator ? `${item.name} (${count} email${count === 1 ? '' : 's'})` : `${item.address} (${count} email${count === 1 ? '' : 's'})`;
-            const marker = new google.maps.Marker({
-                map,
-                position: { lat: item.lat, lng: item.lng },
-                title,
-                icon: {
-                    path: google.maps.SymbolPath.CIRCLE,
-                    fillColor: isSenator ? '#1a73e8' : '#d93025',
-                    fillOpacity: 0.95,
-                    strokeColor: '#ffffff',
-                    strokeWeight: 2,
-                    scale: Math.max(isSenator ? 14 : 10, Math.min(isSenator ? 24 : 18, (isSenator ? 12 : 8) + Math.log2(count + 1) * 4))
-                },
-                label: { text: String(count), color: '#ffffff', fontWeight: '700', fontSize: isSenator ? '13px' : '12px' },
-                zIndex: 1000 + count
-            });
-
-            const infoWindow = new google.maps.InfoWindow({
-                content: item.name
-                    ? `<div class="drilldown-trigger" style="min-width:220px; cursor:pointer;"><strong>${item.name}</strong><br>${count} email${count === 1 ? '' : 's'} total${item.lastSent ? `<br>Last sent: ${new Date(item.lastSent).toLocaleString()}` : ''}<br><span style="color:#174ea6;font-size:12px;font-weight:700;">Click to drill down to ZIP code view</span></div>`
-                    : `<div style="min-width:180px"><strong>${item.address}</strong><br>${count} email${count === 1 ? '' : 's'} sent${item.lastSent ? `<br>Last sent: ${new Date(item.lastSent).toLocaleString()}` : ''}</div>`
-            });
-
-            const openMarkerInfo = () => {
-                infoWindow.open({ anchor: marker, map });
-            };
-
-            if (isSenator && clickHandler) {
-                infoWindow.addListener('domready', () => {
-                    const trigger = document.querySelector('.drilldown-trigger');
-                    if (trigger && !trigger.dataset.bound) {
-                        trigger.dataset.bound = '1';
-                        trigger.addEventListener('click', (event) => {
-                            event.preventDefault();
-                            event.stopPropagation();
-                            clickHandler(item);
-                        });
-                    }
-                });
-            }
-
-            marker._labelOverlay = createPersistentMarkerLabel(map, item, isSenator ? openMarkerInfo : null);
-
-            marker.addListener('click', () => {
-                openMarkerInfo();
-            });
-            return marker;
-        }
-
-        function fitMapToLocations(map, locations, maxZoom = 8, minZoom = null) {
-            if (!locations.length) return;
-            const bounds = new google.maps.LatLngBounds();
-            locations.forEach(({ lat, lng }) => bounds.extend({ lat, lng }));
-            map.fitBounds(bounds, 60);
-            google.maps.event.addListenerOnce(map, 'bounds_changed', () => {
-                map.panTo(bounds.getCenter());
-                if (map.getZoom() > maxZoom) map.setZoom(maxZoom);
-                if (minZoom !== null && map.getZoom() < minZoom) map.setZoom(minZoom);
-            });
-        }
-
-        function scheduleMapFit(map, locations, maxZoom = 8, minZoom = null) {
-            if (!map || !locations.length) return;
-            [50, 250, 750].forEach((delay) => {
-                setTimeout(() => {
-                    google.maps.event.trigger(map, 'resize');
-                    fitMapToLocations(map, locations, maxZoom, minZoom);
-                }, delay);
-            });
-        }
-
-        function splitByRegion(locations) {
-            return {
-                north: locations.filter(loc => loc.lat >= CENTRAL_CA_LAT_SPLIT),
-                south: locations.filter(loc => loc.lat < CENTRAL_CA_LAT_SPLIT)
-            };
-        }
-
-        function ensureMapElementSize(elementId, height = '460px') {
-            const el = document.getElementById(elementId);
-            if (!el) return null;
-            el.style.display = 'block';
-            el.style.height = height;
-            el.style.minHeight = height;
-            el.style.width = '100%';
-            return el;
-        }
-
-        function ensureRegionMaps() {
-            const northEl = ensureMapElementSize('northLocationMap');
-            const southEl = ensureMapElementSize('southLocationMap');
-            const drillEl = ensureMapElementSize('drilldownLocationMap');
-            if (!northMapInstance && northEl) {
-                northMapInstance = new google.maps.Map(northEl, { center: { lat: 37.6, lng: -121.0 }, zoom: 7, mapTypeControl: false, streetViewControl: false, fullscreenControl: true });
-            }
-            if (!southMapInstance && southEl) {
-                southMapInstance = new google.maps.Map(southEl, { center: { lat: 33.8, lng: -117.9 }, zoom: 7, mapTypeControl: false, streetViewControl: false, fullscreenControl: true });
-            }
-            if (!drilldownMapInstance && drillEl) {
-                drilldownMapInstance = new google.maps.Map(drillEl, { center: { lat: 36.7783, lng: -119.4179 }, zoom: 6, mapTypeControl: false, streetViewControl: false, fullscreenControl: true });
-            }
-        }
-
-        function clearRegionMarkers() {
-            northMapMarkers.forEach(marker => {
-                if (marker._labelOverlay) marker._labelOverlay.setMap(null);
-                marker.setMap(null);
-            });
-            southMapMarkers.forEach(marker => {
-                if (marker._labelOverlay) marker._labelOverlay.setMap(null);
-                marker.setMap(null);
-            });
-            drilldownMapMarkers.forEach(marker => {
-                if (marker._labelOverlay) marker._labelOverlay.setMap(null);
-                marker.setMap(null);
-            });
-            northMapMarkers = [];
-            southMapMarkers = [];
-            drilldownMapMarkers = [];
-        }
-
-        function updateRegionStatuses(northText, southText, topText, title, canGoBack) {
-            document.getElementById('northMapStatus').textContent = northText;
-            document.getElementById('southMapStatus').textContent = southText;
-            document.getElementById('splitMapStatus').textContent = topText;
-            document.getElementById('mapViewTitle').textContent = title;
-            document.getElementById('mapBackBtn').disabled = !canGoBack;
-        }
-
-        function refreshVisibleMaps() {
-            [northMapInstance, centralMapInstance, southMapInstance, drilldownMapInstance].forEach((map) => {
-                if (map) google.maps.event.trigger(map, 'resize');
-            });
-        }
-
-        function showMapUnavailableFallback() {
-            const topLevelMaps = document.getElementById('topLevelMaps');
-            const drilldownMapCard = document.getElementById('drilldownMapCard');
-            if (topLevelMaps) topLevelMaps.style.display = 'none';
-            if (drilldownMapCard) drilldownMapCard.style.display = 'none';
-            updateRegionStatuses(
-                'Map not available for now please try later.',
-                'Map not available for now please try later.',
-                'Map not available for now please try later.',
-                'All Senators',
-                false
-            );
-        }
-
-        function mapAppearsAvailable() {
-            if (document.body.innerText.includes('Oops! Something went wrong.')) return false;
-            const hasGoogleError = document.querySelector('.gm-err-container, .gm-err-content, .gm-err-title');
-            if (hasGoogleError) return false;
-            const visibleMap = ['northLocationMap', 'southLocationMap', 'drilldownLocationMap']
-                .map((id) => document.getElementById(id))
-                .filter(Boolean)
-                .some((el) => {
-                    const rect = el.getBoundingClientRect();
-                    return rect.width > 0 && rect.height > 0;
-                });
-            return visibleMap;
-        }
-
-        function verifyMapsOrFallback(delayMs = 2500) {
-            setTimeout(() => {
-                if (!mapAppearsAvailable()) {
-                    showMapUnavailableFallback();
-                }
-            }, delayMs);
-        }
-
-        function setMapMode(mode) {
-            const topLevelMaps = document.getElementById('topLevelMaps');
-            const drilldownMapCard = document.getElementById('drilldownMapCard');
-            const refreshMapBtn = document.getElementById('refreshMapBtn');
-            const mapBackBtn = document.getElementById('mapBackBtn');
-            if (mode === 'senator') {
-                topLevelMaps.classList.add('hidden');
-                topLevelMaps.style.display = 'none';
-                drilldownMapCard.classList.remove('hidden');
-                drilldownMapCard.style.display = 'block';
-                if (refreshMapBtn) refreshMapBtn.style.display = 'none';
-                if (mapBackBtn) mapBackBtn.style.display = 'inline-block';
-            } else {
-                topLevelMaps.classList.remove('hidden');
-                topLevelMaps.style.display = 'grid';
-                drilldownMapCard.classList.add('hidden');
-                drilldownMapCard.style.display = 'none';
-                if (refreshMapBtn) refreshMapBtn.style.display = 'inline-block';
-                if (mapBackBtn) mapBackBtn.style.display = 'none';
-            }
-        }
-
-        async function renderMapView() {
-            const usageData = await getUsageData();
-            await loadGoogleMapsApi();
-            ensureRegionMaps();
-            clearRegionMarkers();
-
-            const senatorAggregates = await resolveSenatorAggregates(usageData);
-            if (!senatorAggregates.length) {
-                setMapMode('senators');
-                updateRegionStatuses('No points to show.', 'No points to show.', 'Could not resolve any saved sender locations.', 'All Senators', false);
-                return;
-            }
-
-            if (currentMapView.mode === 'senator' && currentMapView.senator) {
-                const target = senatorAggregates.find(item => item.name === currentMapView.senator);
-                if (!target) {
-                    currentMapView = { mode: 'senators', senator: null };
-                    return renderMapView();
-                }
-                setMapMode('senator');
-                target.locations.forEach(loc => drilldownMapMarkers.push(createMarkerForMap(drilldownMapInstance, loc)));
-                refreshVisibleMaps();
-                if (target.locations.length) {
-                    scheduleMapFit(drilldownMapInstance, target.locations, 9, 6);
-                }
-                verifyMapsOrFallback();
-                document.getElementById('drilldownMapHeading').textContent = `${target.name} ZIP Drill-Down Map`;
-                document.getElementById('drilldownMapStatus').textContent = `${target.locations.length} ZIP location${target.locations.length === 1 ? '' : 's'} across ${target.count} total email${target.count === 1 ? '' : 's'}.`;
-                updateRegionStatuses(
-                    'Top-level map hidden while drilling down.',
-                    'Top-level map hidden while drilling down.',
-                    `${target.name}: ${target.count} total email${target.count === 1 ? '' : 's'}. Showing one dedicated ZIP drill-down map.`,
-                    `${target.name} — ZIP Drill Down`,
-                    true
-                );
-                return;
-            }
-
-            setMapMode('senators');
-            const regions = splitByRegion(senatorAggregates);
-            regions.north.forEach(item => northMapMarkers.push(createMarkerForMap(northMapInstance, item, () => drillDownToSenator(item.name))));
-            regions.south.forEach(item => southMapMarkers.push(createMarkerForMap(southMapInstance, item, () => drillDownToSenator(item.name))));
-            refreshVisibleMaps();
-            if (regions.north.length) scheduleMapFit(northMapInstance, regions.north, 8, 5);
-            if (regions.south.length) scheduleMapFit(southMapInstance, regions.south, 8, 5);
-            verifyMapsOrFallback();
-            updateRegionStatuses(
-                regions.north.length ? `Emails Sent to ${regions.north.length} Senator${regions.north.length === 1 ? '' : 's'}` : 'No Northern California senators with mapped emails.',
-                regions.south.length ? `Emails Sent to ${regions.south.length} Senator${regions.south.length === 1 ? '' : 's'}` : 'No Southern California senators with mapped emails.',
-                `Showing all recorded emails grouped by senator. Click a labeled marker to drill down into ZIP-level senders.`,
-                'All Senators',
-                false
-            );
-        }
-
-        function drillDownToSenator(senatorName) {
-            currentMapView = { mode: 'senator', senator: senatorName };
-            renderMapView();
-        }
-
-        function resetMapView() {
-            currentMapView = { mode: 'senators', senator: null };
-            renderMapView();
-        }
-        
-
         async function loadData() {
-            try {
-                const res = await fetch("data/40senators.json?v=1", { cache: "reload" });
-                if (res.ok) {
-                    const data = await res.json();
-                    if (data.senators && data.senators.length) {
-                        senators = data.senators;
-                        debug.log("DATA", `Loaded 40senators.json (${senators.length})`);
-                        const manual = document.getElementById('manualSenator');
-                        if (manual) {
-                            manual.innerHTML = '<option value="">-- Select a Senator --</option>' + senators.map(s => `<option value="${s.district}">${displayName(s)} (District ${s.district})</option>`).join('');
-                        }
-                    }
+            const jobs = [
+                ['data/80assembly.json?v=1', d => { assemblyMembers = d.members || []; }],
+                ['data/40senators.json?v=1', d => { senators = d.senators || []; }],
+                ['data/AssemblyZipMap.json?v=1', d => { assemblyZipMap = d.zipToDistrict || {}; }],
+                ['data/SenateZipMap.json?v=1', d => { senateZipMap = d.zipToDistrict || {}; }],
+            ];
+            for (const [url, apply] of jobs) {
+                try {
+                    const res = await fetch(url, { cache: 'reload' });
+                    if (res.ok) { apply(await res.json()); debug.log('DATA', `Loaded ${url}`); }
+                    else debug.log('DATA', `${url} HTTP ${res.status}`);
+                } catch (e) {
+                    debug.log('DATA', `${url} failed: ${e.message}`);
                 }
-            } catch (e) {
-                debug.log("DATA", `40senators fetch failed: ${e.message}`);
             }
-            try {
-                const res = await fetch("data/SenateZipMap.json?v=1", { cache: "reload" });
-                if (res.ok) {
-                    const data = await res.json();
-                    if (data.zipToDistrict) {
-                        zipDistrictMap = Object.fromEntries(Object.entries(data.zipToDistrict).map(([k,v]) => [k, v === null ? null : String(v)]));
-                        debug.log("DATA", `Loaded zip map (${Object.keys(zipDistrictMap).length})`);
-                    }
-                }
-            } catch (e) {
-                debug.log("DATA", `Zip map fetch failed: ${e.message}`);
+            dataReady = assemblyMembers.length > 0 && senators.length > 0;
+            const ma = document.getElementById('manualAssembly');
+            if (ma && assemblyMembers.length) {
+                ma.innerHTML = '<option value="">-- Select Your Assembly Member --</option>' +
+                    assemblyMembers.map(m => `<option value="${m.district}">${m.name.replace(/^Assemblymember\s+/i, '')} (District ${m.district})</option>`).join('');
             }
-            try {
-                const res = await fetch("data/20senators.json?v=1", { cache: "reload" });
-                if (res.ok) {
-                    const data = await res.json();
-                    if (data.senators && data.senators.length) {
-                        bccSenators = data.senators;
-                        debug.log("DATA", `Loaded 20senators.json (${bccSenators.length})`);
-                    }
-                }
-            } catch (e) {
-                debug.log("DATA", `20senators fetch failed: ${e.message}`);
+            const ms = document.getElementById('manualSenator');
+            if (ms && senators.length) {
+                ms.innerHTML = '<option value="">-- Select Your Senator --</option>' +
+                    senators.map(s => `<option value="${s.district}">${s.name.replace(/^Senator\s+/i, '')} (District ${s.district})</option>`).join('');
             }
-            try {
-                const res = await fetch("data/target-committee.json?v=1", { cache: "reload" });
-                if (res.ok) {
-                    const data = await res.json();
-                    if (data.senators && data.senators.length) {
-                        targetCommitteeSenators = data.senators;
-                        targetCommitteeName = data.committee || targetCommitteeName;
-                        targetCommitteeStaffEmails = data.staffEmails || [];
-                        updateHeadline();
-                        updateTemplate();
-                        debug.log("DATA", `Loaded target-committee.json (${targetCommitteeName}: ${targetCommitteeSenators.length}, staff emails: ${targetCommitteeStaffEmails.length})`);
-                    }
-                }
-            } catch (e) {
-                debug.log("DATA", `target-committee fetch failed: ${e.message}`);
+            if (!dataReady) {
+                document.getElementById('lookupResult').innerHTML =
+                    '<div class="rep-not-found">Representative data failed to load. Please refresh the page.</div>';
             }
         }
-        loadData();
 
-        // Find Senator function
-        async function findSenator() {
+        function findByZip(zip) {
+            const zip5 = zip.substring(0, 5);
+            const ad = assemblyZipMap[zip5];
+            const sd = senateZipMap[zip5];
+            return {
+                assembly: ad ? assemblyMembers.find(m => String(m.district) === String(ad)) : null,
+                senator: sd ? senators.find(s => String(s.district) === String(sd)) : null,
+            };
+        }
+
+        function showRepresentatives() {
+            const resultDiv = document.getElementById('lookupResult');
+            const parts = [];
+            if (matchedAssembly) {
+                parts.push(matchedAssembly.name === 'Vacant'
+                    ? `⚠️ Assembly District ${matchedAssembly.district} seat is currently vacant — your email will go to your senator.`
+                    : `✅ Your Assembly member: <strong>${matchedAssembly.name}</strong> — District ${matchedAssembly.district}`);
+            }
+            if (matchedSenator) {
+                parts.push(`✅ Your senator: <strong>${matchedSenator.name}</strong> — District ${matchedSenator.district}${matchedSenator.county ? ' • ' + matchedSenator.county : ''}`);
+            }
+            if (parts.length) {
+                resultDiv.innerHTML = `<div class="rep-found">${parts.join('<br>')}</div>`;
+            }
+            const toEmail = buildToList();
+            if (toEmail) {
+                document.getElementById('recipientSummary').style.display = 'block';
+                document.getElementById('primaryRecipient').textContent = toEmail.split(',').join(', ');
+            }
+            updateTemplate();
+            const btn = document.getElementById('lookupBtn');
+            btn.disabled = false;
+            btn.innerHTML = 'Find Again';
+        }
+
+        async function findRepresentatives() {
             const street = document.getElementById('streetAddress').value.trim();
             const city = document.getElementById('city').value.trim();
             const zip = document.getElementById('zip').value.trim();
-            
             const resultDiv = document.getElementById('lookupResult');
             const lookupBtn = document.getElementById('lookupBtn');
-            
+
             if (!street || !city || !zip) {
-                debug.log('INPUT', 'Missing fields');
-                resultDiv.innerHTML = '<div class="senator-not-found">Please fill in all address fields (street, city, ZIP).</div>';
+                resultDiv.innerHTML = '<div class="rep-not-found">Please fill in all address fields (street, city, ZIP).</div>';
                 return;
             }
-            
-            debug.log('INPUT', `Address: ${street}, ${city}, ${zip}`);
-            debug.log('PROCESS', 'Starting senator lookup...');
-            
+            if (!dataReady) {
+                resultDiv.innerHTML = '<div class="rep-not-found">Representative data is still loading. Please wait a moment and try again.</div>';
+                return;
+            }
+
             lookupBtn.disabled = true;
             lookupBtn.innerHTML = '<span class="spinner"></span> Searching...';
             resultDiv.innerHTML = '';
-            
-            // First, try ZIP-based lookup (fastest, no API needed)
-            debug.log('ZIP_LOOKUP', 'Trying ZIP database first...');
-            matchedSenator = findSenatorByZip(zip);
-            
-            if (matchedSenator) {
-                debug.log('ZIP_LOOKUP', `Found via ZIP: ${matchedSenator.name} (District ${matchedSenator.district})`);
-                showSenatorFound(matchedSenator);
+
+            // 1) ZIP-based lookup (fast, no API needed)
+            const byZip = findByZip(zip);
+            matchedAssembly = byZip.assembly;
+            matchedSenator = byZip.senator;
+            debug.log('ZIP_LOOKUP', `ZIP ${zip}: AD=${matchedAssembly ? matchedAssembly.district : '?'}, SD=${matchedSenator ? matchedSenator.district : '?'}`);
+            if (matchedAssembly && matchedSenator) {
+                showRepresentatives();
                 return;
             }
-            
-            debug.log('ZIP_LOOKUP', 'No match in ZIP database');
-            
-            // If ZIP lookup fails, try CORS proxy to California API
+
+            // 2) Official Find Your Representative API via CORS proxy (address-precise)
             try {
-                debug.log('API_CORS', 'Trying California API via CORS proxy...');
                 const addressEncoded = encodeURIComponent(street + ', ' + city + ', CA ' + zip);
                 const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(`https://findyourrep.legislature.ca.gov/api/findrep?address=${addressEncoded}`)}`;
-                
-                debug.log('API_CORS', `Proxy URL: ${proxyUrl.substring(0, 100)}...`);
-                
                 const response = await fetch(proxyUrl);
-                debug.log('API_CORS', `Response status: ${response.status}`);
-                
                 if (response.ok) {
                     const data = await response.json();
-                    debug.log('API_CORS', `Response received: ${JSON.stringify(data).substring(0, 100)}...`);
-                    
-                    if (data.senator && data.senator.email) {
-                        debug.log('API_CORS', `Found: ${data.senator.name} (${data.senator.email})`);
-                        matchedSenator = senators.find(s => s.email.toLowerCase() === data.senator.email.toLowerCase());
-                        if (matchedSenator) {
-                            debug.log('API_CORS', `Matched: ${matchedSenator.name}`);
-                            showSenatorFound(matchedSenator);
-                            return;
-                        }
+                    if (!matchedAssembly && data.assemblymember && data.assemblymember.email) {
+                        matchedAssembly = assemblyMembers.find(m => m.email && m.email.toLowerCase() === data.assemblymember.email.toLowerCase()) || matchedAssembly;
                     }
+                    if (!matchedSenator && data.senator && data.senator.email) {
+                        matchedSenator = senators.find(s => s.email.toLowerCase() === data.senator.email.toLowerCase()) || matchedSenator;
+                    }
+                    debug.log('API_CORS', `AD=${matchedAssembly ? matchedAssembly.district : '?'}, SD=${matchedSenator ? matchedSenator.district : '?'}`);
                 }
             } catch (error) {
                 debug.log('API_CORS', `Failed: ${error.message}`);
             }
-            
-            // If proxy also fails, show manual selection
-            debug.log('FALLBACK', 'Showing manual selection');
-            resultDiv.innerHTML = `<div class="senator-not-found">
-                <strong>Could not find senator automatically.</strong><br>
-                Please select your senator:<br><br>
-                <select id="manualSenator" onchange="manualSelectSenator(this)" style="width: 100%; padding: 10px; margin-top: 8px;">
-                    <option value="">-- Select Your Senator --</option>
-                    ${senators.map(s => `<option value="${s.district}">${displayName(s)} (District ${s.district})</option>`).join('')}
-                </select>
-            </div>`;
-            
-            lookupBtn.disabled = false;
-            lookupBtn.innerHTML = '🔍 Find My Senator';
-        }
-        
-        function findSenatorByZip(zip) {
-            debug.log('ZIP_LOOKUP', `Searching for ZIP: ${zip}`);
-            const zip5 = zip.substring(0, 5);
-            debug.log('ZIP_LOOKUP', `Using 5-digit ZIP: ${zip5}`);
-            
-            if (zipDistrictMap[zip5]) {
-                const district = zipDistrictMap[zip5];
-                debug.log('ZIP_LOOKUP', `District ${district} found in mapping`);
-                const senator = senators.find(s => s.district === district);
-                if (senator) {
-                    debug.log('ZIP_LOOKUP', `Matched: ${senator.name}`);
-                    return senator;
+
+            if (matchedAssembly || matchedSenator) {
+                showRepresentatives();
+                if (!matchedAssembly || !matchedSenator) {
+                    resultDiv.innerHTML += '<div class="rep-not-found">We could not match both representatives automatically. Please use "Select Manually" to confirm the other one.</div>';
+                    document.getElementById('manualSelect').style.display = 'block';
                 }
+                return;
             }
-            debug.log('ZIP_LOOKUP', 'No match found in ZIP database');
-            return null;
+
+            // 3) Manual selection
+            resultDiv.innerHTML = '<div class="rep-not-found"><strong>Could not find your representatives automatically.</strong><br>Please select them manually below.</div>';
+            document.getElementById('manualSelect').style.display = 'block';
+            lookupBtn.disabled = false;
+            lookupBtn.innerHTML = 'Find My Representatives';
         }
-        
+
         function toggleManual() {
             const el = document.getElementById('manualSelect');
-            if (el) {
-                el.style.display = el.style.display === 'none' ? 'block' : 'none';
-            }
+            if (el) el.style.display = el.style.display === 'none' ? 'block' : 'none';
+        }
+
+        function manualSelectAssembly(select) {
+            if (!select.value) return;
+            matchedAssembly = assemblyMembers.find(m => String(m.district) === select.value) || null;
+            if (matchedAssembly) showRepresentatives();
         }
 
         function manualSelectSenator(select) {
-            if (select.value) {
-                matchedSenator = senators.find(s => s.district === select.value);
-                if (matchedSenator) {
-                    showSenatorFound(matchedSenator);
-                }
-            }
+            if (!select.value) return;
+            matchedSenator = senators.find(s => String(s.district) === select.value) || null;
+            if (matchedSenator) showRepresentatives();
         }
-        
-        function showSenatorFound(senator) {
-            matchedSenator = senator;
-            const resultDiv = document.getElementById('lookupResult');
-            resultDiv.innerHTML = `<div class="senator-found">✅ Found your senator: <strong>${senator.name}</strong> — District ${senator.district} • ${senator.county}</div>`;
-            
-            // Update recipient summary
-            document.getElementById('recipientSummary').style.display = 'block';
-            const toEmail = buildToList(senator);
-            document.getElementById('primaryRecipient').textContent = formatRecipientList(toEmail, 'To recipients');
-            
-            // BCC list: targeted list from senators.json (exclude matched)
-            const bccString = buildTargetedBCC(senator.district);
-            const bccArray = bccString ? bccString.split(',') : [];
-            document.getElementById('bccRecipients').textContent = bccArray.length > 6 ? 
-                `${bccArray.length} BCC recipients` : bccArray.join(', ');
-            document.getElementById('ccLabel').textContent = `${bccArray.length} BCC recipients`;
-            
-            // Update template with senator's name
-            updateTemplate();
-            
-            // Reset button
-            document.getElementById('lookupBtn').disabled = false;
-            document.getElementById('lookupBtn').innerHTML = '🔍 Find Again';
-        }
-        
-        // Form submission
-        document.getElementById('emailForm').addEventListener('submit', (e) => {
-            e.preventDefault();
+
+        function buildComposePayload() {
             const validated = validateFields();
-            if (!validated) return;
+            if (!validated) return null;
             const { yourName, yourEmail, street, city, zip } = validated;
+            if (!matchedAssembly && !matchedSenator) {
+                alert('Please find or select your representatives first.');
+                return null;
+            }
             const subject = document.getElementById('emailSubject').value.trim();
             let body = document.getElementById('emailBody').value.trim();
-            const senatorLastName = matchedSenator ? matchedSenator.name.split(' ')[1] : 'Senator';
             const fullAddress = [street, city, zip ? `CA ${zip}` : ''].filter(Boolean).join(', ');
-            body = body.replace(/\[SENATOR_NAME\]/g, senatorLastName);
-            body = body.replace(/\[COMMITTEE_NAME\]/g, targetCommitteeName);
-            body = body.replace(/\[YOUR_NAME\]/g, yourName);
-            body = body.replace(/\[YOUR_ADDRESS\]/g, fullAddress || '[YOUR_ADDRESS]');
-            if (!matchedSenator) {
-                alert('Please find or select your senator first.');
-                return;
+            body = body.replace(/\[ASSEMBLY_NAME\]/g, greetingName(matchedAssembly, 'Assemblymember'))
+                       .replace(/\[SENATOR_NAME\]/g, greetingName(matchedSenator, 'Senator'))
+                       .replace(/\[YOUR_NAME\]/g, yourName)
+                       .replace(/\[YOUR_ADDRESS\]/g, fullAddress || '[YOUR_ADDRESS]');
+            return { yourName, yourEmail, city, zip, fullAddress, subject, body, toEmail: buildToList() };
+        }
+
+        function openComposeUrl(targetUrl) {
+            const msg = document.getElementById('successMsg');
+            if (msg) {
+                msg.textContent = 'Email composer opened! Complete and send from your email client.';
+                msg.style.display = 'block';
             }
-            let toEmail, bccList;
-            toEmail = buildToList(matchedSenator);
-            bccList = buildTargetedBCC(matchedSenator.district);
-            const encodeMailto = (str) => encodeURIComponent(str);
-            const mailtoLink = `mailto:${encodeMailto(toEmail)}?subject=${encodeMailto(subject)}&body=${encodeMailto(body)}&bcc=${encodeMailto(bccList)}`;
-            if (matchedSenator) {
-                recordSend(matchedSenator.name, city, zip, yourName, fullAddress, yourEmail);
-            }
+            const a = document.createElement('a');
+            a.href = targetUrl;
+            a.target = '_blank';
+            a.rel = 'noreferrer';
+            a.style.display = 'none';
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(() => a.remove(), 250);
+        }
+
+        function openGmail() {
+            const payload = buildComposePayload();
+            if (!payload) return;
+            const { subject, body, toEmail } = payload;
+            const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || '');
+            const targetUrl = isMobile
+                ? `googlegmail://co?to=${encodeURIComponent(toEmail)}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+                : `https://mail.google.com/mail/?view=cm&fs=1&tf=1&to=${encodeURIComponent(toEmail)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            openComposeUrl(targetUrl);
+        }
+
+        function openOutlookWebmail() {
+            const payload = buildComposePayload();
+            if (!payload) return;
+            const { subject, body, toEmail } = payload;
+            openComposeUrl(`https://outlook.live.com/mail/0/deeplink/compose?to=${encodeURIComponent(toEmail)}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`);
+        }
+
+        function openYahooMail() {
+            const payload = buildComposePayload();
+            if (!payload) return;
+            const { subject, body, toEmail } = payload;
+            openComposeUrl(`https://compose.mail.yahoo.com/?to=${encodeURIComponent(toEmail)}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`);
+        }
+
+        document.getElementById('emailForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const payload = buildComposePayload();
+            if (!payload) return;
+            const { subject, body, toEmail } = payload;
+            const mailtoLink = `mailto:${encodeURIComponent(toEmail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
             const msg = document.getElementById('successMsg');
             if (msg) {
                 msg.textContent = 'Email composer opened! Complete and send from your email client.';
@@ -1381,7 +468,6 @@ Respectfully,
             }
             const formEl = document.getElementById('emailForm');
             if (formEl) formEl.classList.add('loading');
-            // More compatible mailto launch (helps iOS Safari and constrained in-app browsers)
             const a = document.createElement('a');
             a.href = mailtoLink;
             a.target = '_self';
@@ -1395,284 +481,14 @@ Respectfully,
             }, 1500);
         });
 
-        // Use Gmail compose function
-        
-        // ========== USAGE TRACKING (Backend) ==========
-        const API_URL = '/wp-json/erfa/v1/usage';
-        
-        async function getUsageData() {
-            try {
-                const response = await fetch(API_URL);
-                if (!response.ok) throw new Error('HTTP ' + response.status);
-                return await response.json();
-            } catch (e) {
-                console.log('Using localStorage fallback');
-                const data = localStorage.getItem('aca7_email_usage');
-                return data ? JSON.parse(data) : { count: 0, recentSends: [], locations: {}, senators: {} };
-            }
-        }
-        
-        async function recordSend(senatorName, city, zipCode, userName, fullAddress, userEmail) {
-            const dataStr = localStorage.getItem('aca7_email_usage');
-            let data = dataStr ? JSON.parse(dataStr) : { count: 0, recentSends: [], locations: {}, senators: {} };
-            const normalizedCity = typeof city === 'string' ? city.trim() : '';
-            const normalizedZip = typeof zipCode === 'string' || typeof zipCode === 'number' ? String(zipCode).trim() : '';
-            const fullAddr = fullAddress || (normalizedCity && normalizedZip ? `${normalizedCity}, CA ${normalizedZip}` : '');
-            const last = data.recentSends && data.recentSends[0];
-            const isDuplicate = last && last.name === userName && last.address === fullAddr && last.zip === normalizedZip && last.email === userEmail;
-            if (isDuplicate) {
-                await updateUsageDisplay();
-                await renderMapView();
-                return;
-            }
-            let posted = false;
-            try {
-                const response = await fetch(API_URL, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ senator: senatorName, city: normalizedCity, zip: normalizedZip, name: userName, address: fullAddr })
-                });
-                const result = await response.json();
-                if (result.success) posted = true;
-            } catch (e) {
-                console.log('API failed, falling back to localStorage');
-            }
-            const time = new Date().toISOString();
-            data.count = posted ? data.count : (data.count || 0) + 1;
-            data.recentSends = [
-                { senator: senatorName, city: normalizedCity, zip: normalizedZip, name: userName, email: userEmail, address: fullAddr, time },
-                ...(data.recentSends || [])
-            ];
-            data.locations = data.locations && typeof data.locations === 'object' ? data.locations : {};
-            data.senators = data.senators && typeof data.senators === 'object' ? data.senators : {};
-            if (normalizedCity || normalizedZip) {
-                const key = `${normalizedCity.toLowerCase()}|${normalizedZip}`;
-                const existing = data.locations[key] || { city: normalizedCity, zip: normalizedZip, count: 0, firstSent: time, lastSent: time };
-                existing.city = existing.city || normalizedCity;
-                existing.zip = existing.zip || normalizedZip;
-                existing.count += 1;
-                existing.firstSent = existing.firstSent || time;
-                existing.lastSent = time;
-                data.locations[key] = existing;
+        ['yourName', 'streetAddress', 'city', 'zip'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.addEventListener('input', updateTemplate);
+        });
 
-                const senatorEntry = data.senators[senatorName] || { name: senatorName, count: 0, firstSent: time, lastSent: time, locations: {} };
-                senatorEntry.count += 1;
-                senatorEntry.firstSent = senatorEntry.firstSent || time;
-                senatorEntry.lastSent = time;
-                senatorEntry.locations = senatorEntry.locations && typeof senatorEntry.locations === 'object' ? senatorEntry.locations : {};
-                const senatorLoc = senatorEntry.locations[key] || { city: normalizedCity, zip: normalizedZip, count: 0, firstSent: time, lastSent: time };
-                senatorLoc.city = senatorLoc.city || normalizedCity;
-                senatorLoc.zip = senatorLoc.zip || normalizedZip;
-                senatorLoc.count += 1;
-                senatorLoc.firstSent = senatorLoc.firstSent || time;
-                senatorLoc.lastSent = time;
-                senatorEntry.locations[key] = senatorLoc;
-                data.senators[senatorName] = senatorEntry;
-            }
-            localStorage.setItem('aca7_email_usage', JSON.stringify(data));
-            await updateUsageDisplay();
-            await renderMapView();
-        }
-        
-        function renderTrend(data) {
-            const trendSection = document.getElementById('trendSection');
-            const trendContent = document.getElementById('trendContent');
-            if (!trendSection || !trendContent) return;
-            const sends = data.recentSends || [];
-            if (!sends.length) {
-                trendContent.innerHTML = '<p style="margin:0;">No data yet.</p>';
-                return;
-            }
-            // Aggregate into weekly buckets indexed by each Sunday (America/Los_Angeles)
-            const buckets = {};
-            sends.forEach(item => {
-                const pst = new Date(new Date(item.time).toLocaleString('en-US', { timeZone: 'America/Los_Angeles' }));
-                // Move to the Sunday of this week in PST, then normalize to midnight.
-                const weekStart = new Date(pst);
-                weekStart.setHours(0, 0, 0, 0);
-                weekStart.setDate(weekStart.getDate() - weekStart.getDay()); // Sunday-indexed
-                const key = weekStart.toISOString().substring(0, 10); // YYYY-MM-DD (Sunday)
-                buckets[key] = (buckets[key] || 0) + 1;
-            });
-            const entries = Object.entries(buckets).sort((a,b)=>a[0].localeCompare(b[0]));
-            const max = Math.max(...entries.map(e=>e[1]));
-            if (!entries.length) {
-                trendContent.innerHTML = '<p style="margin:0;">No data yet.</p>';
-                return;
-            }
-            const width = 95 * Math.max(1, entries.length);
-            const points = entries.map(([, count], idx) => {
-                const x = idx * 95 + 20;
-                const y = max ? 100 - (count / max) * 80 : 100;
-                return `${x},${y}`;
-            }).join(' ');
-            const circles = entries.map(([, count], idx) => {
-                const x = idx * 95 + 20;
-                const y = max ? 100 - (count / max) * 80 : 100;
-                return `<circle cx="${x}" cy="${y}" r="3" fill="#c00"></circle>`;
-            }).join('');
-            const labels = entries.map(([date, count], idx) => {
-                const x = idx * 95 + 20;
-                const label = date.substring(5); // week start (MM-DD), Sunday-indexed
-                return `<text x="${x}" y="120" font-size="10" text-anchor="middle" fill="#555">${label}</text>
-                        <text x="${x}" y="110" font-size="10" text-anchor="middle" fill="#333">${count}</text>`;
-            }).join('');
-            const yTicks = [];
-            const tickVals = max > 0 ? [0, Math.ceil(max/2), max] : [0];
-            tickVals.forEach((val, i) => {
-                const y = max ? 100 - (val / max) * 80 : 100;
-                yTicks.push(`<line x1="0" y1="${y}" x2="${width}" y2="${y}" stroke="#eee" stroke-width="1" />`);
-                yTicks.push(`<text x="-5" y="${y+4}" font-size="10" text-anchor="end" fill="#666">${val}</text>`);
-            });
-            trendContent.innerHTML = `
-                <svg width="100%" height="140" viewBox="-20 0 ${width+40} 140" preserveAspectRatio="xMinYMin meet">
-                    <line x1="0" y1="100" x2="${width}" y2="100" stroke="#ccc" stroke-width="1" />
-                    <line x1="0" y1="10" x2="0" y2="100" stroke="#ccc" stroke-width="1" />
-                    ${yTicks.join('')}
-                    <polyline fill="none" stroke="#c00" stroke-width="2" points="${points}" />
-                    ${circles}
-                    ${labels}
-                </svg>`;
-        }
-
-        async function updateUsageDisplay() {
-            const data = await getUsageData();
-            document.getElementById('totalCount').textContent = data.count || 0;
-            
-            const recent = (data.recentSends || []).slice(0, 30);
-            const section = document.getElementById('recentSendsSection');
-            if (recent.length > 0) {
-                section.style.display = 'block';
-                
-                const rowsHtml = recent.map((item) => {
-                    const dateStr = new Date(item.time).toLocaleString('en-US', {
-                        timeZone: 'America/Los_Angeles',
-                        month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false
-                    });
-                    const city = typeof item.city === 'string' && item.city.trim() ? item.city.trim() : '—';
-                    const zip = typeof item.zip === 'string' || typeof item.zip === 'number' ? String(item.zip).trim() || '—' : '—';
-                    const senatorDisplay = (item.senator || '').replace(/^Senator\s+/i, '').trim() || item.senator || '—';
-                    return `<tr>
-                        <td style="padding: 10px; border-bottom: 1px solid #eee;">${dateStr}</td>
-                        <td style="padding: 10px; border-bottom: 1px solid #eee;">${senatorDisplay}</td>
-                        <td style="padding: 10px; border-bottom: 1px solid #eee;">${city}</td>
-                        <td style="padding: 10px; border-bottom: 1px solid #eee;">${zip}</td>
-                    </tr>`;
-                }).join('');
-                
-                document.getElementById('recentSendsList').innerHTML = rowsHtml;
-            } else {
-                section.style.display = 'none';
-                document.getElementById('recentSendsList').innerHTML = '';
-            }
-            renderTrend(data);
-        }
-        
-        function toggleStatsSection() {
-            const container = document.getElementById('sendingHistoryBottom');
-            const btn = document.getElementById('statsToggleBtn');
-            if (!container || !btn) return;
-            const showing = getComputedStyle(container).display !== 'none';
-            container.style.display = showing ? 'none' : 'block';
-            btn.textContent = showing ? 'Show Statistics' : 'Hide Statistics';
-            if (!showing) {
-                updateUsageDisplay();
-                renderMapView();
-            }
-        }
-
-        function refreshMapViewNow() {
-            renderMapView();
-        }
-
-        // Load usage stats on page load
-        updateUsageDisplay();
-        
-        // Auto-refresh every 1 minute
-        setInterval(() => {
-            updateUsageDisplay();
-        }, 60000);
-
-        // Template radio change
-        function toggleTrend() {
-            const btn = document.getElementById('trendToggle');
-            const section = document.getElementById('trendSection');
-            if (!btn || !section) return;
-            const showing = section.style.display === 'block';
-            section.style.display = showing ? 'none' : 'block';
-            btn.textContent = showing ? 'Show Email Send Trend' : 'Hide Email Send Trend';
-            if (!showing) { updateUsageDisplay(); }
-        }
-        
-        function buildWebmailComposePayload() {
-            const validated = validateFields();
-            if (!validated) return null;
-            const { yourName, yourEmail, street, city, zip } = validated;
-            const subject = document.getElementById('emailSubject').value.trim();
-            let body = document.getElementById('emailBody').value.trim();
-            if (!matchedSenator) {
-                alert('Please find or select your senator first.');
-                return null;
-            }
-            const nameParts = matchedSenator.name.split(' ');
-            const senatorLastName = nameParts[nameParts.length - 1];
-            const fullAddress = [street, city, zip ? `CA ${zip}` : ''].filter(Boolean).join(', ');
-            body = body.replace(/\[SENATOR_NAME\]/g, senatorLastName);
-            body = body.replace(/\[COMMITTEE_NAME\]/g, targetCommitteeName);
-            body = body.replace(/\[YOUR_NAME\]/g, yourName);
-            body = body.replace(/\[YOUR_ADDRESS\]/g, fullAddress || '[YOUR_ADDRESS]');
-            const toEmail = buildToList(matchedSenator);
-            const bccList = buildTargetedBCC(matchedSenator.district);
-            return { yourName, yourEmail, city, zip, fullAddress, subject, body, toEmail, bccList };
-        }
-
-        function openComposeUrl(targetUrl, city, zip, yourName, fullAddress, yourEmail) {
-            const msg = document.getElementById('successMsg');
-            if (msg) {
-                msg.textContent = 'Email composer opened! Complete and send from your email client.';
-                msg.style.display = 'block';
-            }
-            recordSend(matchedSenator.name, city, zip, yourName, fullAddress, yourEmail);
-            const a = document.createElement('a');
-            a.href = targetUrl;
-            a.target = '_blank';
-            a.rel = 'noreferrer';
-            a.style.display = 'none';
-            document.body.appendChild(a);
-            a.click();
-            setTimeout(() => a.remove(), 250);
-        }
-
-        // Use Gmail compose function
-        function openGmail() {
-            const payload = buildWebmailComposePayload();
-            if (!payload) return;
-            const { yourName, yourEmail, city, zip, fullAddress, subject, body, toEmail, bccList } = payload;
-            const ua = navigator.userAgent || '';
-            const isMobile = /iPhone|iPad|iPod|Android/i.test(ua);
-            const targetUrl = isMobile
-                ? `googlegmail://co?to=${encodeURIComponent(toEmail)}&bcc=${encodeURIComponent(bccList)}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
-                : `https://mail.google.com/mail/?view=cm&fs=1&tf=1&to=${encodeURIComponent(toEmail)}&bcc=${encodeURIComponent(bccList)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-            openComposeUrl(targetUrl, city, zip, yourName, fullAddress, yourEmail);
-        }
-
-        function openOutlookWebmail() {
-            const payload = buildWebmailComposePayload();
-            if (!payload) return;
-            const { yourName, yourEmail, city, zip, fullAddress, subject, body, toEmail, bccList } = payload;
-            const targetUrl = `https://outlook.live.com/mail/0/deeplink/compose?to=${encodeURIComponent(toEmail)}&bcc=${encodeURIComponent(bccList)}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-            openComposeUrl(targetUrl, city, zip, yourName, fullAddress, yourEmail);
-        }
-
-        function openYahooMail() {
-            const payload = buildWebmailComposePayload();
-            if (!payload) return;
-            const { yourName, yourEmail, city, zip, fullAddress, subject, body, toEmail, bccList } = payload;
-            const targetUrl = `https://compose.mail.yahoo.com/?to=${encodeURIComponent(toEmail)}&bcc=${encodeURIComponent(bccList)}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-            openComposeUrl(targetUrl, city, zip, yourName, fullAddress, yourEmail);
-        }
-
-        // Template preselect removed (single template mode)
+        applyEmbeddedMode();
+        updateTemplate();
+        loadData();
     </script>
 </body>
 </html>

@@ -1,0 +1,566 @@
+{
+  "description": "California State Assembly Members (2027-28 session)",
+  "source": "Names/districts: https://www.assembly.ca.gov/assemblymembers (checked 2026-12-17); emails: assemblymember.*@assembly.ca.gov contact table cross-checked by district. District 32 vacant as of 2026-12-17.",
+  "members": [
+    {
+      "name": "Assemblymember Heather Hadwick",
+      "district": "1",
+      "email": "assemblymember.hadwick@assembly.ca.gov",
+      "party": "Republican",
+      "lastName": "Hadwick"
+    },
+    {
+      "name": "Assemblymember Chris Rogers",
+      "district": "2",
+      "email": "assemblymember.rogers@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "Rogers"
+    },
+    {
+      "name": "Assemblymember Dom Belza",
+      "district": "3",
+      "email": "assemblymember.belza@assembly.ca.gov",
+      "party": "Republican",
+      "lastName": "Belza"
+    },
+    {
+      "name": "Assemblymember Cecilia Aguiar-Curry",
+      "district": "4",
+      "email": "assemblymember.aguiar-curry@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "Aguiar-Curry"
+    },
+    {
+      "name": "Assemblymember Joe Patterson",
+      "district": "5",
+      "email": "assemblymember.joepatterson@assembly.ca.gov",
+      "party": "Republican",
+      "lastName": "Patterson"
+    },
+    {
+      "name": "Assemblymember Maggy Krell",
+      "district": "6",
+      "email": "assemblymember.krell@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "Krell"
+    },
+    {
+      "name": "Assemblymember Amy Slavensky",
+      "district": "7",
+      "email": "assemblymember.slavensky@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "Slavensky"
+    },
+    {
+      "name": "Assemblymember David Tangipa",
+      "district": "8",
+      "email": "assemblymember.tangipa@assembly.ca.gov",
+      "party": "Republican",
+      "lastName": "Tangipa"
+    },
+    {
+      "name": "Assemblymember Heath Flora",
+      "district": "9",
+      "email": "assemblymember.flora@assembly.ca.gov",
+      "party": "Republican",
+      "lastName": "Flora"
+    },
+    {
+      "name": "Assemblymember Stephanie Nguyen",
+      "district": "10",
+      "email": "assemblymember.nguyen@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "Nguyen"
+    },
+    {
+      "name": "Assemblymember Lori Wilson",
+      "district": "11",
+      "email": "assemblymember.wilson@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "Wilson"
+    },
+    {
+      "name": "Assemblymember Jackie Elward",
+      "district": "12",
+      "email": "assemblymember.elward@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "Elward"
+    },
+    {
+      "name": "Assemblymember Rhodesia Ransom",
+      "district": "13",
+      "email": "assemblymember.ransom@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "Ransom"
+    },
+    {
+      "name": "Assemblymember Buffy Wicks",
+      "district": "14",
+      "email": "assemblymember.wicks@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "Wicks"
+    },
+    {
+      "name": "Assemblymember Anamarie Ávila Farías",
+      "district": "15",
+      "email": "assemblymember.avilafarias@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "Ávila Farías"
+    },
+    {
+      "name": "Assemblymember Rebecca Bauer-Kahan",
+      "district": "16",
+      "email": "assemblymember.bauer-kahan@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "Bauer-Kahan"
+    },
+    {
+      "name": "Assemblymember Matt Haney",
+      "district": "17",
+      "email": "assemblymember.haney@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "Haney"
+    },
+    {
+      "name": "Assemblymember Mia Bonta",
+      "district": "18",
+      "email": "assemblymember.bonta@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "Bonta"
+    },
+    {
+      "name": "Assemblymember Catherine Stefani",
+      "district": "19",
+      "email": "assemblymember.stefani@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "Stefani"
+    },
+    {
+      "name": "Assemblymember Liz Ortega",
+      "district": "20",
+      "email": "assemblymember.ortega@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "Ortega"
+    },
+    {
+      "name": "Assemblymember Diane Papan",
+      "district": "21",
+      "email": "assemblymember.papan@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "Papan"
+    },
+    {
+      "name": "Assemblymember Juan Alanis",
+      "district": "22",
+      "email": "assemblymember.alanis@assembly.ca.gov",
+      "party": "Republican",
+      "lastName": "Alanis"
+    },
+    {
+      "name": "Assemblymember Marc Berman",
+      "district": "23",
+      "email": "assemblymember.berman@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "Berman"
+    },
+    {
+      "name": "Assemblymember Alex Lee",
+      "district": "24",
+      "email": "assemblymember.lee@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "Lee"
+    },
+    {
+      "name": "Assemblymember Ash Kalra",
+      "district": "25",
+      "email": "assemblymember.kalra@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "Kalra"
+    },
+    {
+      "name": "Assemblymember Patrick Ahrens",
+      "district": "26",
+      "email": "assemblymember.ahrens@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "Ahrens"
+    },
+    {
+      "name": "Assemblymember Brian Pacheco",
+      "district": "27",
+      "email": "assemblymember.pacheco@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "Pacheco"
+    },
+    {
+      "name": "Assemblymember Gail Pellerin",
+      "district": "28",
+      "email": "assemblymember.pellerin@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "Pellerin"
+    },
+    {
+      "name": "Assemblymember Robert Rivas",
+      "district": "29",
+      "email": "assemblymember.rrivas@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "Rivas"
+    },
+    {
+      "name": "Assemblymember Dawn Addis",
+      "district": "30",
+      "email": "assemblymember.addis@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "Addis"
+    },
+    {
+      "name": "Assemblymember Annalisa Perea",
+      "district": "31",
+      "email": "assemblymember.perea@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "Perea"
+    },
+    {
+      "name": "Vacant",
+      "district": "32",
+      "email": "",
+      "party": "Vacant",
+      "lastName": ""
+    },
+    {
+      "name": "Assemblymember Hipolito Cerros",
+      "district": "33",
+      "email": "assemblymember.cerros@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "Cerros"
+    },
+    {
+      "name": "Assemblymember Charles Hughes",
+      "district": "34",
+      "email": "assemblymember.hughes@assembly.ca.gov",
+      "party": "Republican",
+      "lastName": "Hughes"
+    },
+    {
+      "name": "Assemblymember Andrae Gonzales",
+      "district": "35",
+      "email": "assemblymember.gonzales@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "Gonzales"
+    },
+    {
+      "name": "Assemblymember Ida Obeso-Martinez",
+      "district": "36",
+      "email": "assemblymember.obeso-martinez@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "Obeso-Martinez"
+    },
+    {
+      "name": "Assemblymember Gregg Hart",
+      "district": "37",
+      "email": "assemblymember.hart@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "Hart"
+    },
+    {
+      "name": "Assemblymember Steve Bennett",
+      "district": "38",
+      "email": "assemblymember.bennett@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "Bennett"
+    },
+    {
+      "name": "Assemblymember Juan Carrillo",
+      "district": "39",
+      "email": "assemblymember.juancarrillo@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "Carrillo"
+    },
+    {
+      "name": "Assemblymember Pilar Schiavo",
+      "district": "40",
+      "email": "assemblymember.schiavo@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "Schiavo"
+    },
+    {
+      "name": "Assemblymember John Harabedian",
+      "district": "41",
+      "email": "assemblymember.harabedian@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "Harabedian"
+    },
+    {
+      "name": "Assemblymember Deborah Klein Lopez",
+      "district": "42",
+      "email": "assemblymember.kleinlopez@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "Klein Lopez"
+    },
+    {
+      "name": "Assemblymember Celeste Rodriguez",
+      "district": "43",
+      "email": "assemblymember.rodriguez@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "Rodriguez"
+    },
+    {
+      "name": "Assemblymember Nick Schultz",
+      "district": "44",
+      "email": "assemblymember.schultz@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "Schultz"
+    },
+    {
+      "name": "Assemblymember James Ramos",
+      "district": "45",
+      "email": "assemblymember.ramos@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "Ramos"
+    },
+    {
+      "name": "Assemblymember Jesse Gabriel",
+      "district": "46",
+      "email": "assemblymember.gabriel@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "Gabriel"
+    },
+    {
+      "name": "Assemblymember Leila Namvar",
+      "district": "47",
+      "email": "assemblymember.namvar@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "Namvar"
+    },
+    {
+      "name": "Assemblymember Blanca Rubio",
+      "district": "48",
+      "email": "assemblymember.rubio@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "Rubio"
+    },
+    {
+      "name": "Assemblymember Mike Fong",
+      "district": "49",
+      "email": "assemblymember.mikefong@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "Fong"
+    },
+    {
+      "name": "Assemblymember Robert Garcia",
+      "district": "50",
+      "email": "assemblymember.garcia@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "Garcia"
+    },
+    {
+      "name": "Assemblymember Rick Chavez Zbur",
+      "district": "51",
+      "email": "assemblymember.zbur@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "Zbur"
+    },
+    {
+      "name": "Assemblymember Jessica Caloza",
+      "district": "52",
+      "email": "assemblymember.caloza@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "Caloza"
+    },
+    {
+      "name": "Assemblymember Michelle Rodriguez",
+      "district": "53",
+      "email": "assemblymember.rodriguez@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "Rodriguez"
+    },
+    {
+      "name": "Assemblymember Mark González",
+      "district": "54",
+      "email": "assemblymember.gonzalez@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "González"
+    },
+    {
+      "name": "Assemblymember Isaac Bryan",
+      "district": "55",
+      "email": "assemblymember.bryan@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "Bryan"
+    },
+    {
+      "name": "Assemblymember Lisa Calderon",
+      "district": "56",
+      "email": "assemblymember.calderon@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "Calderon"
+    },
+    {
+      "name": "Assemblymember Sade Elhawary",
+      "district": "57",
+      "email": "assemblymember.elhawary@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "Elhawary"
+    },
+    {
+      "name": "Assemblymember Clarissa Cervantes",
+      "district": "58",
+      "email": "assemblymember.cervantes@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "Cervantes"
+    },
+    {
+      "name": "Assemblymember Phillip Chen",
+      "district": "59",
+      "email": "assemblymember.chen@assembly.ca.gov",
+      "party": "Republican",
+      "lastName": "Chen"
+    },
+    {
+      "name": "Assemblymember Corey Jackson",
+      "district": "60",
+      "email": "assemblymember.jackson@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "Jackson"
+    },
+    {
+      "name": "Assemblymember Tina McKinnor",
+      "district": "61",
+      "email": "assemblymember.mckinnor@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "McKinnor"
+    },
+    {
+      "name": "Assemblymember José Luis Solache Jr.",
+      "district": "62",
+      "email": "assemblymember.solache@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "Solache"
+    },
+    {
+      "name": "Assemblymember Natasha Johnson",
+      "district": "63",
+      "email": "assemblymember.johnson@assembly.ca.gov",
+      "party": "Republican",
+      "lastName": "Johnson"
+    },
+    {
+      "name": "Assemblymember Blanca Pacheco",
+      "district": "64",
+      "email": "assemblymember.pacheco@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "Pacheco"
+    },
+    {
+      "name": "Assemblymember Ayanna Davis",
+      "district": "65",
+      "email": "assemblymember.davis@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "Davis"
+    },
+    {
+      "name": "Assemblymember Paul Seo",
+      "district": "66",
+      "email": "assemblymember.seo@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "Seo"
+    },
+    {
+      "name": "Assemblymember Mark Pulido",
+      "district": "67",
+      "email": "assemblymember.pulido@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "Pulido"
+    },
+    {
+      "name": "Assemblymember Jessie Lopez",
+      "district": "68",
+      "email": "assemblymember.lopez@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "Lopez"
+    },
+    {
+      "name": "Assemblymember Josh Lowenthal",
+      "district": "69",
+      "email": "assemblymember.lowenthal@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "Lowenthal"
+    },
+    {
+      "name": "Assemblymember Paula Swift",
+      "district": "70",
+      "email": "assemblymember.swift@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "Swift"
+    },
+    {
+      "name": "Assemblymember Kate Sanchez",
+      "district": "71",
+      "email": "assemblymember.sanchez@assembly.ca.gov",
+      "party": "Republican",
+      "lastName": "Sanchez"
+    },
+    {
+      "name": "Assemblymember Chris Kluwe",
+      "district": "72",
+      "email": "assemblymember.kluwe@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "Kluwe"
+    },
+    {
+      "name": "Assemblymember Cottie Petrie-Norris",
+      "district": "73",
+      "email": "assemblymember.petrie-norris@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "Petrie-Norris"
+    },
+    {
+      "name": "Assemblymember Sergio Farias",
+      "district": "74",
+      "email": "assemblymember.farias@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "Farias"
+    },
+    {
+      "name": "Assemblymember Carl DeMaio",
+      "district": "75",
+      "email": "assemblymember.demaio@assembly.ca.gov",
+      "party": "Republican",
+      "lastName": "DeMaio"
+    },
+    {
+      "name": "Assemblymember Darshana Patel",
+      "district": "76",
+      "email": "assemblymember.patel@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "Patel"
+    },
+    {
+      "name": "Assemblymember Tasha Boerner",
+      "district": "77",
+      "email": "assemblymember.boerner@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "Boerner"
+    },
+    {
+      "name": "Assemblymember Christopher Ward",
+      "district": "78",
+      "email": "assemblymember.ward@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "Ward"
+    },
+    {
+      "name": "Assemblymember LaShae Sharp-Collins",
+      "district": "79",
+      "email": "assemblymember.sharp-collins@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "Sharp-Collins"
+    },
+    {
+      "name": "Assemblymember David Alvarez",
+      "district": "80",
+      "email": "assemblymember.alvarez@assembly.ca.gov",
+      "party": "Democrat",
+      "lastName": "Alvarez"
+    }
+  ]
+}

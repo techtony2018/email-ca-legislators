@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Your Assembly Member and Senator</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f5f5f5; padding: 20px; line-height: 1.6; }
+        .container { width: 100%; max-width: 900px; margin: 0 auto; background: white; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: #fff; color: #004aad; padding: 24px; text-align: center; }
+        .header-title { display:flex; align-items:center; justify-content:center; gap:10px; font-size:24px; font-weight:700; color:#004aad; }
+        .header p { opacity: 0.9; font-size: 17px; font-weight: 600; margin-top:8px; color:#004aad; }
+        .content { padding: 24px; }
+        .section { margin-bottom: 24px; }
+        .form-group { margin-bottom: 16px; }
+        .form-group label { display: block; font-size: 14px; color: #555; margin-bottom: 6px; font-weight: 500; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 16px; transition: border-color 0.2s; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: #004aad; }
+        .form-group textarea { min-height: 200px; resize: vertical; font-family: inherit; }
+        .address-section { background: #e8f4fd; padding: 16px; border-radius: 8px; margin-bottom: 16px; border: 1px solid #b8daff; }
+        .lookup-btn { padding: 10px 16px; background: #f7f7f7; color: #222; border: 1px solid #ccc; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: 600; min-width: 160px; text-align: center; }
+        .lookup-btn:hover { background: #eee; }
+        .lookup-btn:disabled { background: #e5e5e5; cursor: not-allowed; color:#888; }
+        .rep-found { background: #d4edda; padding: 12px; border-radius: 6px; margin-top: 12px; color: #155724; font-size: 14px; }
+        .rep-not-found { background: #f8d7da; padding: 12px; border-radius: 6px; margin-top: 12px; color: #721c24; font-size: 14px; }
+        .recipient-summary { background: #f8f9fa; padding: 12px; border-radius: 6px; margin-bottom: 16px; font-size: 14px; word-break: break-all; }
+        .recipient-summary strong { color: #004aad; }
+        .submit-btn { width: 100%; padding: 16px; background: #f7f7f7; color: #222; border: 1px solid #ccc; border-radius: 8px; font-size: 18px; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+        .submit-btn:hover { background: #eee; }
+        .footer { padding: 16px 24px; background: #f5f5f5; text-align: center; font-size: 12px; color: #888; }
+        .loading { opacity: 0.6; pointer-events: none; }
+        .success-message { display: none; background: #d4edda; color: #155724; padding: 16px; border-radius: 8px; margin-bottom: 16px; text-align: center; }
+        .spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid #888; border-top-color: transparent; border-radius: 50%; animation: spin 1s linear infinite; margin-right: 8px; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .address-row { display: flex !important; gap: 12px; flex-wrap: nowrap; align-items: flex-start; }
+        .address-row .form-group { flex: 1; min-width: 0; }
+        .address-row .form-group:last-child { flex: 0 0 140px; }
+        .address-row .form-group input { width: 100% !important; }
+        textarea#emailBody { width: 100%; max-width: 900px; }
+        #debugPanel { display: none; background: #1a1a2e; color: #0f0; padding: 16px; margin-top: 24px; border-radius: 8px; font-family: monospace; font-size: 12px; }
+        #debugLog { width: 100%; height: 200px; background: #0a0a0a; color: #0f0; border: 1px solid #333; padding: 8px; font-family: monospace; font-size: 11px; resize: vertical; }
+    </style>
+</head>
+<body>
+    <div class="container" style="max-width:900px;margin:0 auto;">
+        <div class="header">
+            <div class="header-title"><span style="color:#004aad;">Email Your Assembly Member and Senator</span></div>
+            <p id="headlineText">Support the CA Anti-Crime Open Letter — ask your representatives to act on public safety and criminal justice reform.</p>
+        </div>
+
+        <div class="content">
+            <div id="openInBrowser" style="margin-bottom:10px; color:#c00; font-weight:600; display:none;">
+                🛑 Note: Please use this tool in your system browser for best experience.</div>
+            <div id="openInBrowserLink" style="display:none; margin:-2px 0 12px 0; padding:10px 12px; border:1px solid #f2b8b5; background:#fff5f5; border-radius:8px; word-break:break-all; font-size:14px; line-height:1.5;"></div>
+            <div id="embedStatus" class="embed-status"></div>
+            <form id="emailForm">
+                <!-- Your Info -->
+                <div class="section">
+                    <div class="address-section" style="padding-top:0;">
+                        <div class="form-row" style="display:flex; gap:12px;">
+                            <div class="form-group" style="flex:1; margin-bottom:0;">
+                                <input type="text" id="yourName" required placeholder="* Name">
+                            </div>
+                            <div class="form-group" style="flex:1; margin-bottom:0;">
+                                <input type="email" id="yourEmail" required placeholder="* Email">
+                            </div>
+                        </div>
+                        <div class="form-group" style="margin-top:10px;">
+                            <input type="text" id="streetAddress" placeholder="* Street Address" required>
+                        </div>
+                        <div class="address-row" style="margin-top:10px;">
+                            <div class="form-group" style="flex: 1;">
+                                <input type="text" id="city" placeholder="* City" required>
+                            </div>
+                            <div class="form-group" style="width: 120px;">
+                                <input type="text" id="zip" placeholder="* ZIP" required maxlength="5" pattern="\d{5}">
+                            </div>
+                        </div>
+                        <div style="display:flex; gap:8px; align-items:center; flex-wrap:nowrap;">
+                            <button type="button" class="lookup-btn" id="lookupBtn" onclick="findRepresentatives()">Find My Representatives</button>
+                            <button type="button" class="lookup-btn" id="manualBtn" onclick="toggleManual()">Select Manually</button>
+                        </div>
+                        <div id="manualSelect" style="margin-top:8px; display:none;">
+                            <select id="manualAssembly" onchange="manualSelectAssembly(this)" style="width: 100%; padding: 10px; margin-bottom:8px;">
+                                <option value="">-- Select Your Assembly Member --</option>
+                            </select>
+                            <select id="manualSenator" onchange="manualSelectSenator(this)" style="width: 100%; padding: 10px;">
+                                <option value="">-- Select Your Senator --</option>
+                            </select>
+                        </div>
+                        <div id="lookupResult"></div>
+                    </div>
+                </div>
+
+                <!-- Recipient Summary -->
+                <div class="recipient-summary" id="recipientSummary" style="display: none;">
+                    <strong>To:</strong> <span id="primaryRecipient"></span>
+                </div>
+
+                <!-- Email Content -->
+                <div class="section">
+                    <div class="form-group subject-row">
+                        <label for="emailSubject" style="font-size:16px; font-weight:700; color:#333;">Subject:</label>
+                        <span class="subject-text" style="font-size:18px; font-weight:600; color:#111;">Please Act on Public Safety and Criminal Justice Reform</span>
+                        <input type="hidden" id="emailSubject" value="Please Act on Public Safety and Criminal Justice Reform">
+                    </div>
+                    <div style="height:12px;"></div>
+                    <div class="form-group">
+                        <textarea id="emailBody" required style="min-height: 500px; font-size:16px; line-height:1.5;"></textarea>
+                    </div>
+                </div>
+
+                <!-- Submit -->
+                <div style="display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap;">
+                    <button type="submit" class="submit-btn" style="flex: 1 1 220px;">Send via Email App</button>
+                    <button type="button" class="submit-btn" style="flex: 1 1 220px; background: #4285F4;" onclick="openGmail()">Send via Gmail</button>
+                    <button type="button" class="submit-btn" style="flex: 1 1 220px; background: #0a66c2;" onclick="openOutlookWebmail()">Send via Outlook / Hotmail</button>
+                    <button type="button" class="submit-btn" style="flex: 1 1 220px; background: #7b1fa2;" onclick="openYahooMail()">Send via Yahoo Mail</button>
+                </div>
+
+                <div class="success-message" id="successMsg" style="margin-top:4px; margin-bottom:4px; display:none;">
+                    Click one of the buttons above to open auto filled email for sending.
+                </div>
+            </form>
+            <div id="debugPanel"><h3>Debug Log</h3><textarea id="debugLog" readonly></textarea></div>
+        </div>
+    </div>
+
+    <script>
+        // CA Legislators email tool: email goes to the user's own Assembly member
+        // and State Senator, matched from their address (ZIP first, official
+        // Find Your Representative API as fallback, manual select last).
+
+        let assemblyMembers = [];
+        let senators = [];
+        let assemblyZipMap = {};
+        let senateZipMap = {};
+        let matchedAssembly = null;
+        let matchedSenator = null;
+        let dataReady = false;
+
+        const isEmbeddedView = (() => { try { return window.self !== window.top; } catch (e) { return true; }})();
+        const ua = navigator.userAgent || '';
+        const isWeChat = /MicroMessenger/i.test(ua);
+        const isX = /Twitter|TwitterForiPhone|TwitterForAndroid/i.test(ua);
+        const embeddedMode = isEmbeddedView || isWeChat || isX;
+
+        const baseTemplate = `Dear Assemblymember [ASSEMBLY_NAME] and Senator [SENATOR_NAME],
+
+I am writing as your constituent in support of the CA Anti-Crime Open Letter, "A Call for Meaningful Criminal Justice Reform and Stronger Public Safety," addressed to Governor-elect Xavier Becerra and the 2027–28 California Legislature.
+
+The letter asks for four priorities: make accountability more certain by funding and recruiting more officers and solving more violent crimes; look closely at serious violence by young people, including lowering the transfer age to 11 in cases of death or serious injury, with due process protections; make victims' rights work in practice under Marsy's Law; and fully fund Proposition 36 as voters directed.
+
+Please read the letter, support public hearings in 2027, and act on these priorities. Californians deserve safer communities and a justice system that holds people accountable while treating victims with dignity.
+
+The full letter is here: https://erfapac.com/ca-anti-crime-open-letter/
+
+Respectfully,
+
+[YOUR_NAME]
+[YOUR_ADDRESS]`;
+
+        const debug = {
+            enabled: new URLSearchParams(window.location.search).get('debug') === 'on',
+            log: function(step, message) {
+                const entry = `[${new Date().toLocaleTimeString()}] ${step}: ${message}`;
+                if (window.console) console.log(entry);
+                if (this.enabled) {
+                    const panel = document.getElementById('debugPanel');
+                    const log = document.getElementById('debugLog');
+                    if (panel && log) { panel.style.display = 'block'; log.value += entry + '\n'; }
+                }
+            }
+        };
+
+        const applyEmbeddedMode = () => {
+            const disableForm = isWeChat || isX;
+            const form = document.getElementById('emailForm');
+            if (form && disableForm) {
+                form.querySelectorAll('input, textarea, select, button').forEach(el => { el.disabled = true; });
+            }
+            const note = document.getElementById('openInBrowser');
+            if (note) note.style.display = embeddedMode ? 'block' : 'none';
+            const linkNote = document.getElementById('openInBrowserLink');
+            if (linkNote && embeddedMode) {
+                linkNote.style.display = 'block';
+                linkNote.textContent = 'Open this page in your browser: ' + window.location.href;
+            }
+        };
+
+        function validateFields() {
+            const yourName = document.getElementById('yourName').value.trim();
+            const yourEmail = document.getElementById('yourEmail').value.trim();
+            const street = document.getElementById('streetAddress').value.trim();
+            const city = document.getElementById('city').value.trim();
+            const zip = document.getElementById('zip').value.trim();
+            if (!yourName || !yourEmail || !street || !city || !zip) {
+                alert('Please complete Name, Email, Street, City, and ZIP.');
+                return null;
+            }
+            if (!/^\d{5}$/.test(zip)) {
+                alert('ZIP must be exactly 5 digits.');
+                return null;
+            }
+            return { yourName, yourEmail, street, city, zip };
+        }
+
+        function greetingName(person, placeholder) {
+            if (!person || person.name === 'Vacant') return placeholder;
+            return person.lastName || person.name.split(' ').slice(-1)[0];
+        }
+
+        function updateTemplate() {
+            const name = document.getElementById('yourName').value || '[YOUR_NAME]';
+            const street = document.getElementById('streetAddress').value || '';
+            const city = document.getElementById('city').value || '';
+            const zip = document.getElementById('zip').value || '';
+            const fullAddr = [street, city, zip ? `CA ${zip}` : ''].filter(Boolean).join(', ');
+            let body = baseTemplate;
+            body = body.replace(/\[ASSEMBLY_NAME\]/g, greetingName(matchedAssembly, '[ASSEMBLY_NAME]'))
+                       .replace(/\[SENATOR_NAME\]/g, greetingName(matchedSenator, '[SENATOR_NAME]'))
+                       .replace(/\[YOUR_NAME\]/g, name)
+                       .replace(/\[YOUR_ADDRESS\]/g, fullAddr || '[YOUR_ADDRESS]');
+            document.getElementById('emailBody').value = body;
+        }
+
+        function appendRecipientEmail(recipients, seen, email) {
+            if (!email) return;
+            const normalized = email.trim();
+            if (!normalized) return;
+            const key = normalized.toLowerCase();
+            if (seen.has(key)) return;
+            seen.add(key);
+            recipients.push(normalized);
+        }
+
+        function buildToList() {
+            const recipients = [];
+            const seen = new Set();
+            if (matchedAssembly) appendRecipientEmail(recipients, seen, matchedAssembly.email);
+            if (matchedSenator) {
+                appendRecipientEmail(recipients, seen, matchedSenator.email);
+                appendRecipientEmail(recipients, seen, matchedSenator.assistant);
+            }
+            return recipients.join(',');
+        }
+
+        async function loadData() {
+            const jobs = [
+                ['data/80assembly.json?v=1', d => { assemblyMembers = d.members || []; }],
+                ['data/40senators.json?v=1', d => { senators = d.senators || []; }],
+                ['data/AssemblyZipMap.json?v=1', d => { assemblyZipMap = d.zipToDistrict || {}; }],
+                ['data/SenateZipMap.json?v=1', d => { senateZipMap = d.zipToDistrict || {}; }],
+            ];
+            for (const [url, apply] of jobs) {
+                try {
+                    const res = await fetch(url, { cache: 'reload' });
+                    if (res.ok) { apply(await res.json()); debug.log('DATA', `Loaded ${url}`); }
+                    else debug.log('DATA', `${url} HTTP ${res.status}`);
+                } catch (e) {
+                    debug.log('DATA', `${url} failed: ${e.message}`);
+                }
+            }
+            dataReady = assemblyMembers.length > 0 && senators.length > 0;
+            const ma = document.getElementById('manualAssembly');
+            if (ma && assemblyMembers.length) {
+                ma.innerHTML = '<option value="">-- Select Your Assembly Member --</option>' +
+                    assemblyMembers.map(m => `<option value="${m.district}">${m.name.replace(/^Assemblymember\s+/i, '')} (District ${m.district})</option>`).join('');
+            }
+            const ms = document.getElementById('manualSenator');
+            if (ms && senators.length) {
+                ms.innerHTML = '<option value="">-- Select Your Senator --</option>' +
+                    senators.map(s => `<option value="${s.district}">${s.name.replace(/^Senator\s+/i, '')} (District ${s.district})</option>`).join('');
+            }
+            if (!dataReady) {
+                document.getElementById('lookupResult').innerHTML =
+                    '<div class="rep-not-found">Representative data failed to load. Please refresh the page.</div>';
+            }
+        }
+
+        function findByZip(zip) {
+            const zip5 = zip.substring(0, 5);
+            const ad = assemblyZipMap[zip5];
+            const sd = senateZipMap[zip5];
+            return {
+                assembly: ad ? assemblyMembers.find(m => String(m.district) === String(ad)) : null,
+                senator: sd ? senators.find(s => String(s.district) === String(sd)) : null,
+            };
+        }
+
+        function showRepresentatives() {
+            const resultDiv = document.getElementById('lookupResult');
+            const parts = [];
+            if (matchedAssembly) {
+                parts.push(matchedAssembly.name === 'Vacant'
+                    ? `⚠️ Assembly District ${matchedAssembly.district} seat is currently vacant — your email will go to your senator.`
+                    : `✅ Your Assembly member: <strong>${matchedAssembly.name}</strong> — District ${matchedAssembly.district}`);
+            }
+            if (matchedSenator) {
+                parts.push(`✅ Your senator: <strong>${matchedSenator.name}</strong> — District ${matchedSenator.district}${matchedSenator.county ? ' • ' + matchedSenator.county : ''}`);
+            }
+            if (parts.length) {
+                resultDiv.innerHTML = `<div class="rep-found">${parts.join('<br>')}</div>`;
+            }
+            const toEmail = buildToList();
+            if (toEmail) {
+                document.getElementById('recipientSummary').style.display = 'block';
+                document.getElementById('primaryRecipient').textContent = toEmail.split(',').join(', ');
+            }
+            updateTemplate();
+            const btn = document.getElementById('lookupBtn');
+            btn.disabled = false;
+            btn.innerHTML = 'Find Again';
+        }
+
+        async function findRepresentatives() {
+            const street = document.getElementById('streetAddress').value.trim();
+            const city = document.getElementById('city').value.trim();
+            const zip = document.getElementById('zip').value.trim();
+            const resultDiv = document.getElementById('lookupResult');
+            const lookupBtn = document.getElementById('lookupBtn');
+
+            if (!street || !city || !zip) {
+                resultDiv.innerHTML = '<div class="rep-not-found">Please fill in all address fields (street, city, ZIP).</div>';
+                return;
+            }
+            if (!dataReady) {
+                resultDiv.innerHTML = '<div class="rep-not-found">Representative data is still loading. Please wait a moment and try again.</div>';
+                return;
+            }
+
+            lookupBtn.disabled = true;
+            lookupBtn.innerHTML = '<span class="spinner"></span> Searching...';
+            resultDiv.innerHTML = '';
+
+            // 1) ZIP-based lookup (fast, no API needed)
+            const byZip = findByZip(zip);
+            matchedAssembly = byZip.assembly;
+            matchedSenator = byZip.senator;
+            debug.log('ZIP_LOOKUP', `ZIP ${zip}: AD=${matchedAssembly ? matchedAssembly.district : '?'}, SD=${matchedSenator ? matchedSenator.district : '?'}`);
+            if (matchedAssembly && matchedSenator) {
+                showRepresentatives();
+                return;
+            }
+
+            // 2) Official Find Your Representative API via CORS proxy (address-precise)
+            try {
+                const addressEncoded = encodeURIComponent(street + ', ' + city + ', CA ' + zip);
+                const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(`https://findyourrep.legislature.ca.gov/api/findrep?address=${addressEncoded}`)}`;
+                const response = await fetch(proxyUrl);
+                if (response.ok) {
+                    const data = await response.json();
+                    if (!matchedAssembly && data.assemblymember && data.assemblymember.email) {
+                        matchedAssembly = assemblyMembers.find(m => m.email && m.email.toLowerCase() === data.assemblymember.email.toLowerCase()) || matchedAssembly;
+                    }
+                    if (!matchedSenator && data.senator && data.senator.email) {
+                        matchedSenator = senators.find(s => s.email.toLowerCase() === data.senator.email.toLowerCase()) || matchedSenator;
+                    }
+                    debug.log('API_CORS', `AD=${matchedAssembly ? matchedAssembly.district : '?'}, SD=${matchedSenator ? matchedSenator.district : '?'}`);
+                }
+            } catch (error) {
+                debug.log('API_CORS', `Failed: ${error.message}`);
+            }
+
+            if (matchedAssembly || matchedSenator) {
+                showRepresentatives();
+                if (!matchedAssembly || !matchedSenator) {
+                    resultDiv.innerHTML += '<div class="rep-not-found">We could not match both representatives automatically. Please use "Select Manually" to confirm the other one.</div>';
+                    document.getElementById('manualSelect').style.display = 'block';
+                }
+                return;
+            }
+
+            // 3) Manual selection
+            resultDiv.innerHTML = '<div class="rep-not-found"><strong>Could not find your representatives automatically.</strong><br>Please select them manually below.</div>';
+            document.getElementById('manualSelect').style.display = 'block';
+            lookupBtn.disabled = false;
+            lookupBtn.innerHTML = 'Find My Representatives';
+        }
+
+        function toggleManual() {
+            const el = document.getElementById('manualSelect');
+            if (el) el.style.display = el.style.display === 'none' ? 'block' : 'none';
+        }
+
+        function manualSelectAssembly(select) {
+            if (!select.value) return;
+            matchedAssembly = assemblyMembers.find(m => String(m.district) === select.value) || null;
+            if (matchedAssembly) showRepresentatives();
+        }
+
+        function manualSelectSenator(select) {
+            if (!select.value) return;
+            matchedSenator = senators.find(s => String(s.district) === select.value) || null;
+            if (matchedSenator) showRepresentatives();
+        }
+
+        function buildComposePayload() {
+            const validated = validateFields();
+            if (!validated) return null;
+            const { yourName, yourEmail, street, city, zip } = validated;
+            if (!matchedAssembly && !matchedSenator) {
+                alert('Please find or select your representatives first.');
+                return null;
+            }
+            const subject = document.getElementById('emailSubject').value.trim();
+            let body = document.getElementById('emailBody').value.trim();
+            const fullAddress = [street, city, zip ? `CA ${zip}` : ''].filter(Boolean).join(', ');
+            body = body.replace(/\[ASSEMBLY_NAME\]/g, greetingName(matchedAssembly, 'Assemblymember'))
+                       .replace(/\[SENATOR_NAME\]/g, greetingName(matchedSenator, 'Senator'))
+                       .replace(/\[YOUR_NAME\]/g, yourName)
+                       .replace(/\[YOUR_ADDRESS\]/g, fullAddress || '[YOUR_ADDRESS]');
+            return { yourName, yourEmail, city, zip, fullAddress, subject, body, toEmail: buildToList() };
+        }
+
+        function openComposeUrl(targetUrl) {
+            const msg = document.getElementById('successMsg');
+            if (msg) {
+                msg.textContent = 'Email composer opened! Complete and send from your email client.';
+                msg.style.display = 'block';
+            }
+            const a = document.createElement('a');
+            a.href = targetUrl;
+            a.target = '_blank';
+            a.rel = 'noreferrer';
+            a.style.display = 'none';
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(() => a.remove(), 250);
+        }
+
+        function openGmail() {
+            const payload = buildComposePayload();
+            if (!payload) return;
+            const { subject, body, toEmail } = payload;
+            const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || '');
+            const targetUrl = isMobile
+                ? `googlegmail://co?to=${encodeURIComponent(toEmail)}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+                : `https://mail.google.com/mail/?view=cm&fs=1&tf=1&to=${encodeURIComponent(toEmail)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            openComposeUrl(targetUrl);
+        }
+
+        function openOutlookWebmail() {
+            const payload = buildComposePayload();
+            if (!payload) return;
+            const { subject, body, toEmail } = payload;
+            openComposeUrl(`https://outlook.live.com/mail/0/deeplink/compose?to=${encodeURIComponent(toEmail)}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`);
+        }
+
+        function openYahooMail() {
+            const payload = buildComposePayload();
+            if (!payload) return;
+            const { subject, body, toEmail } = payload;
+            openComposeUrl(`https://compose.mail.yahoo.com/?to=${encodeURIComponent(toEmail)}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`);
+        }
+
+        document.getElementById('emailForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const payload = buildComposePayload();
+            if (!payload) return;
+            const { subject, body, toEmail } = payload;
+            const mailtoLink = `mailto:${encodeURIComponent(toEmail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            const msg = document.getElementById('successMsg');
+            if (msg) {
+                msg.textContent = 'Email composer opened! Complete and send from your email client.';
+                msg.style.display = 'block';
+            }
+            const formEl = document.getElementById('emailForm');
+            if (formEl) formEl.classList.add('loading');
+            const a = document.createElement('a');
+            a.href = mailtoLink;
+            a.target = '_self';
+            a.rel = 'noreferrer';
+            a.style.display = 'none';
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(() => {
+                a.remove();
+                if (formEl) formEl.classList.remove('loading');
+            }, 1500);
+        });
+
+        ['yourName', 'streetAddress', 'city', 'zip'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.addEventListener('input', updateTemplate);
+        });
+
+        applyEmbeddedMode();
+        updateTemplate();
+        loadData();
+    </script>
+</body>
+</html>
