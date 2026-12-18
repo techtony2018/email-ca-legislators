@@ -2,12 +2,12 @@
 /**
  * Plugin Name: ERFA CA Legislators Email Tool
  * Description: Email your CA Assembly member and State Senator (matched by address) in support of the CA Anti-Crime Open Letter, plus organization sign-on form and signatory list.
- * Version: 1.0.5
+ * Version: 1.0.7
  * Author: ERFA PAC
  */
 if (!defined('ABSPATH')) exit;
 
-define('ERFA_CA_LEGISLATORS_VERSION', '1.0.5');
+define('ERFA_CA_LEGISLATORS_VERSION', '1.0.7');
 define('ERFA_SIGNON_OPTION', 'erfa_signon_entries');
 
 /* ---------------------------------------------------------------------------
@@ -177,6 +177,10 @@ function erfa_signon_render_list() {
         return isset($e['status']) && $e['status'] === 'approved';
     });
     usort($approved, function ($a, $b) {
+        // Sign-on time order, earliest first.
+        $ta = strtotime($a['time'] ?? '') ?: 0;
+        $tb = strtotime($b['time'] ?? '') ?: 0;
+        if ($ta !== $tb) return $ta - $tb;
         return strcasecmp($a['org'] ?? '', $b['org'] ?? '');
     });
     ob_start();
@@ -310,6 +314,10 @@ function erfa_signon_admin_page() {
             if ($action === 'approve') $entries[$i]['status'] = 'approved';
             if ($action === 'unapprove') $entries[$i]['status'] = 'pending';
             if ($action === 'delete') unset($entries[$i]);
+            if ($action === 'rename' && isset($_POST['erfa_signon_org'])) {
+                $org = sanitize_text_field(wp_unslash($_POST['erfa_signon_org']));
+                if ($org !== '') $entries[$i]['org'] = $org;
+            }
         }
         erfa_signon_save($entries);
         echo '<div class="notice notice-success"><p>Updated.</p></div>';
@@ -353,6 +361,8 @@ function erfa_signon_admin_page() {
             echo '<button class="button" name="erfa_signon_action" value="unapprove">Unapprove</button> ';
         }
         echo '<button class="button" name="erfa_signon_action" value="delete">Delete</button>';
+        echo '<div style="margin-top:6px;"><input type="text" name="erfa_signon_org" value="' . esc_attr($e['org'] ?? '') . '" style="width:180px;"> ';
+        echo '<button class="button" name="erfa_signon_action" value="rename">Rename</button></div>';
         echo '</form></td>';
         echo '</tr>';
     }
