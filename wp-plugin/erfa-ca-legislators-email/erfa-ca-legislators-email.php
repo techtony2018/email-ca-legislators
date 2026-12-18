@@ -2,12 +2,12 @@
 /**
  * Plugin Name: ERFA CA Legislators Email Tool
  * Description: Email your CA Assembly member and State Senator (matched by address) in support of the CA Anti-Crime Open Letter, plus organization sign-on form and signatory list.
- * Version: 1.0.7
+ * Version: 1.0.8
  * Author: ERFA PAC
  */
 if (!defined('ABSPATH')) exit;
 
-define('ERFA_CA_LEGISLATORS_VERSION', '1.0.7');
+define('ERFA_CA_LEGISLATORS_VERSION', '1.0.8');
 define('ERFA_SIGNON_OPTION', 'erfa_signon_entries');
 
 /* ---------------------------------------------------------------------------
@@ -28,6 +28,7 @@ function erfa_ca_legislators_render_tool() {
         '"' . $plugin_url . 'data/', "'" . $plugin_url . "data/", 'fetch("' . $plugin_url . 'data/', "fetch('" . $plugin_url . "data/"
     ];
     $html = str_replace($search, $replace, $html);
+    $html = str_replace('__ERFA_GEOCODE_ENDPOINT__', esc_url_raw(rest_url('erfa/v1/geocode')), $html);
     $html = preg_replace('/<!DOCTYPE[\s\S]*?<body[^>]*>/i', '', $html, 1);
     $html = preg_replace('/<\/body>\s*<\/html>/i', '', $html, 1);
 
@@ -283,6 +284,59 @@ add_action('rest_api_init', function () {
             return rest_ensure_response([
                 'success' => true,
                 'message' => 'Thank you. Your organization has been submitted for review and will appear on the open letter page once approved.',
+            ]);
+        },
+        'permission_callback' => '__return_true',
+    ]);
+});
+
+/* ---------------------------------------------------------------------------
+ * Address geocode endpoint: POST /wp-json/erfa/v1/geocode
+ * Looks up the user's Assembly/Senate districts from their full street
+ * address via the U.S. Census Geocoder, server-side (no third-party proxy,
+ * address is not stored or logged). Returns district numbers only.
+ * ------------------------------------------------------------------------- */
+add_action('rest_api_init', function () {
+    register_rest_route('erfa/v1', '/geocode', [
+        'methods'  => 'POST',
+        'callback' => function ($request) {
+            $params = $request->get_json_params();
+            if (!is_array($params)) $params = [];
+            $street = substr(sanitize_text_field($params['street'] ?? ''), 0, 200);
+            $city   = substr(sanitize_text_field($params['city'] ?? ''), 0, 100);
+            $zip    = sanitize_text_field($params['zip'] ?? '');
+            if ($street === '' || $city === '' || !preg_match('/^\d{5}$/', $zip)) {
+                return new WP_Error('erfa_geocode_invalid',
+                    'Street, city, and a 5-digit ZIP are required.', ['status' => 400]);
+            }
+            $url = add_query_arg([
+                'address'   => $street . ', ' . $city . ', CA ' . $zip,
+                'benchmark' => 'Public_AR_Current',
+                'vintage'   => 'Current_Current',
+                'format'    => 'json',
+            ], 'https://geocoding.geo.census.gov/geocoder/geographies/onelineaddress');
+            $response = wp_remote_get($url, ['timeout' => 12]);
+            if (is_wp_error($response) || wp_remote_retrieve_response_code($response) !== 200) {
+                return rest_ensure_response(['found' => false]);
+            }
+            $data = json_decode(wp_remote_retrieve_body($response), true);
+            $matches = $data['result']['addressMatches'] ?? [];
+            if (!is_array($matches) || !$matches) {
+                return rest_ensure_response(['found' => false]);
+            }
+            $ad = null; $sd = null;
+            foreach (($matches[0]['geographies'] ?? []) as $key => $rows) {
+                if (!is_array($rows) || !$rows) continue;
+                $num = intval($rows[0]['BASENAME'] ?? 0);
+                if (!$num) continue;
+                if (strpos($key, 'State Legislative Districts - Lower') !== false) $ad = $num;
+                if (strpos($key, 'State Legislative Districts - Upper') !== false) $sd = $num;
+            }
+            if (!$ad && !$sd) return rest_ensure_response(['found' => false]);
+            return rest_ensure_response([
+                'found' => true,
+                'assemblyDistrict' => $ad,
+                'senateDistrict' => $sd,
             ]);
         },
         'permission_callback' => '__return_true',

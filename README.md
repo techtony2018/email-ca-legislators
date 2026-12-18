@@ -24,9 +24,14 @@ is kept in this repo for reference only; it is not part of this tool.
 
 ## How matching works
 
-1. ZIP code → Assembly district + Senate district (official SDMG zip directories,
-   highest-percent district per ZIP; 1,808 ZIPs, both maps complete)
-2. Fallback: official Find Your Representative API (address-precise) via CORS proxy
+1. Full street address → Assembly/Senate district via the U.S. Census Geocoder
+   (State Legislative District Lower/Upper). On erfapac.com this goes through
+   the plugin's own `POST /wp-json/erfa/v1/geocode` endpoint (server-side, no
+   third-party proxy, address not stored); standalone calls Census via JSONP.
+2. Fallback only if the address match fails: ZIP code → district (official SDMG
+   zip directories, highest-percent district per ZIP), shown with a warning to
+   verify at findyourrep.legislature.ca.gov — a ZIP can span several districts
+   (e.g. 95126 covers AD25 and AD26).
 3. Manual select dropdowns
 
 Data files (`standalone/data/`, synced into plugin assets):
