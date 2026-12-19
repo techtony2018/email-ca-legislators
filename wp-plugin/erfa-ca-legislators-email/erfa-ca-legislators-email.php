@@ -2,12 +2,12 @@
 /**
  * Plugin Name: ERFA CA Legislators Email Tool
  * Description: Email your CA Assembly member and State Senator (matched by address) in support of the CA Anti-Crime Open Letter, plus organization sign-on form and signatory list.
- * Version: 1.0.8
+ * Version: 1.0.9
  * Author: ERFA PAC
  */
 if (!defined('ABSPATH')) exit;
 
-define('ERFA_CA_LEGISLATORS_VERSION', '1.0.8');
+define('ERFA_CA_LEGISLATORS_VERSION', '1.0.9');
 define('ERFA_SIGNON_OPTION', 'erfa_signon_entries');
 
 /* ---------------------------------------------------------------------------
@@ -80,7 +80,7 @@ function erfa_signon_render_form() {
     ?>
     <div class="erfa-signon" style="max-width:700px;margin:0 auto;">
         <form id="erfaSignonForm">
-            <p style="margin-bottom:12px;">Add your organization as a signatory to the CA Anti-Crime Open Letter. Approved organizations are listed on the open letter page. Contact details are used only to verify the sign-on and are not published.</p>
+            <p style="margin-bottom:12px;"><strong>Organizations only.</strong> If you are signing as an individual we respectfully request you to <a href="https://erfapac.com/email-your-legislators/">send emails to your representatives</a> instead. Add your organization as a signatory to the CA Anti-Crime Open Letter. Approved organizations are listed on the open letter page. Contact details are used only to verify the sign-on and are not published.</p>
             <div style="margin-bottom:12px;">
                 <label for="signonOrg"><strong>Organization name *</strong></label><br>
                 <input type="text" id="signonOrg" required style="width:100%;padding:10px 12px;border:1px solid #ccc;border-radius:8px;">
@@ -91,8 +91,8 @@ function erfa_signon_render_form() {
                     <input type="text" id="signonContact" required style="width:100%;padding:10px 12px;border:1px solid #ccc;border-radius:8px;">
                 </div>
                 <div style="flex:1;min-width:220px;margin-bottom:12px;">
-                    <label for="signonTitle">Title</label><br>
-                    <input type="text" id="signonTitle" style="width:100%;padding:10px 12px;border:1px solid #ccc;border-radius:8px;">
+                    <label for="signonTitle"><strong>Title *</strong></label><br>
+                    <input type="text" id="signonTitle" required style="width:100%;padding:10px 12px;border:1px solid #ccc;border-radius:8px;">
                 </div>
             </div>
             <div style="display:flex;gap:12px;flex-wrap:wrap;">
@@ -104,6 +104,10 @@ function erfa_signon_render_form() {
                     <label for="signonCity"><strong>City *</strong></label><br>
                     <input type="text" id="signonCity" required style="width:100%;padding:10px 12px;border:1px solid #ccc;border-radius:8px;">
                 </div>
+            </div>
+            <div style="margin-bottom:12px;">
+                <label for="signonPhone"><strong>Contact phone *</strong></label><br>
+                <input type="tel" id="signonPhone" required autocomplete="tel" style="width:100%;padding:10px 12px;border:1px solid #ccc;border-radius:8px;">
             </div>
             <div style="margin-bottom:12px;">
                 <label for="signonWebsite">Website</label><br>
@@ -120,6 +124,28 @@ function erfa_signon_render_form() {
         (function () {
             var form = document.getElementById('erfaSignonForm');
             if (!form) return;
+
+            var orgInput = document.getElementById('signonOrg');
+            var submitBtn = document.getElementById('signonSubmit');
+            var orgMsg = document.getElementById('signonMsg');
+            function checkOrg() {
+                var v = orgInput.value.trim().toLowerCase();
+                var blocked = ['individual','personal','self','n/a','na','none'].indexOf(v) !== -1;
+                submitBtn.disabled = blocked;
+                submitBtn.style.opacity = blocked ? '0.5' : '1';
+                submitBtn.style.cursor = blocked ? 'not-allowed' : 'pointer';
+                if (blocked) {
+                    orgMsg.style.display = 'block';
+                    orgMsg.style.background = '#f8d7da';
+                    orgMsg.style.color = '#721c24';
+                    orgMsg.textContent = 'This form is for organizations only, not individuals. Individuals: please email your legislators instead.';
+                } else if (orgMsg.textContent.indexOf('organizations only') !== -1) {
+                    orgMsg.style.display = 'none';
+                    orgMsg.textContent = '';
+                }
+            }
+            orgInput.addEventListener('input', checkOrg);
+            checkOrg();
             form.addEventListener('submit', function (e) {
                 e.preventDefault();
                 var msg = document.getElementById('signonMsg');
@@ -131,6 +157,7 @@ function erfa_signon_render_form() {
                     contact: document.getElementById('signonContact').value.trim(),
                     title: document.getElementById('signonTitle').value.trim(),
                     email: document.getElementById('signonEmail').value.trim(),
+                    phone: document.getElementById('signonPhone').value.trim(),
                     city: document.getElementById('signonCity').value.trim(),
                     website: document.getElementById('signonWebsite').value.trim(),
                     fax: document.getElementById('signonFax').value.trim()
@@ -230,12 +257,18 @@ add_action('rest_api_init', function () {
             $contact = sanitize_text_field($params['contact'] ?? '');
             $title   = sanitize_text_field($params['title'] ?? '');
             $email   = sanitize_email($params['email'] ?? '');
+            $phone   = sanitize_text_field($params['phone'] ?? '');
             $city    = sanitize_text_field($params['city'] ?? '');
             $website = isset($params['website']) ? esc_url_raw(trim((string)$params['website'])) : '';
 
-            if ($org === '' || $contact === '' || $city === '' || !is_email($email)) {
+            if ($org === '' || $contact === '' || $title === '' || $city === '' || !is_email($email) || strlen(preg_replace('/\D/', '', $phone)) < 7) {
                 return new WP_Error('erfa_signon_invalid',
-                    'Please complete organization name, contact name, a valid contact email, and city.',
+                    'Please complete organization name, contact name, title, a valid contact email, contact phone, and city.',
+                    ['status' => 400]);
+            }
+            if (preg_match('/^(individual|personal|self|n\/?a|none)$/i', $org)) {
+                return new WP_Error('erfa_signon_individual',
+                    'This form is for organizations only, not individuals. Individuals: please email your legislators at https://erfapac.com/email-your-legislators/',
                     ['status' => 400]);
             }
 
@@ -255,6 +288,7 @@ add_action('rest_api_init', function () {
                 'contact' => $contact,
                 'title'   => $title,
                 'email'   => $email,
+                'phone'   => $phone,
                 'city'    => $city,
                 'website' => $website,
                 'time'    => current_time('c'),
@@ -274,6 +308,7 @@ add_action('rest_api_init', function () {
                     . "Organization: {$org}\n"
                     . "Contact: {$contact}" . ($title !== '' ? " ({$title})" : '') . "\n"
                     . "Contact email: {$email}\n"
+                    . "Contact phone: {$phone}\n"
                     . "City: {$city}\n"
                     . ($website !== '' ? "Website: {$website}\n" : '')
                     . "\nPending sign-ons: {$pending}\n"
@@ -387,13 +422,13 @@ function erfa_signon_admin_page() {
     });
 
     echo '<div class="wrap"><h1>Open Letter Sign-Ons</h1>';
-    echo '<p>Approved organizations appear on the open letter page via the [open_letter_signatories] shortcode. Contact emails are never published.</p>';
+    echo '<p>Approved organizations appear on the open letter page via the [open_letter_signatories] shortcode. Contact emails and phone numbers are never published.</p>';
     if (!$entries) {
         echo '<p>No sign-ons yet.</p></div>';
         return;
     }
     echo '<table class="widefat striped"><thead><tr>';
-    foreach (['Organization', 'Contact', 'Email', 'City', 'Website', 'Submitted', 'Status', 'Actions'] as $h) {
+    foreach (['Organization', 'Contact', 'Email', 'Phone', 'City', 'Website', 'Submitted', 'Status', 'Actions'] as $h) {
         echo '<th>' . esc_html($h) . '</th>';
     }
     echo '</tr></thead><tbody>';
@@ -402,6 +437,7 @@ function erfa_signon_admin_page() {
         echo '<td><strong>' . esc_html($e['org'] ?? '') . '</strong></td>';
         echo '<td>' . esc_html(trim(($e['contact'] ?? '') . (!empty($e['title']) ? ', ' . $e['title'] : ''))) . '</td>';
         echo '<td>' . esc_html($e['email'] ?? '') . '</td>';
+        echo '<td>' . esc_html($e['phone'] ?? '') . '</td>';
         echo '<td>' . esc_html($e['city'] ?? '') . '</td>';
         echo '<td>' . (!empty($e['website']) ? '<a href="' . esc_url($e['website']) . '" target="_blank" rel="noopener noreferrer">' . esc_html($e['website']) . '</a>' : '') . '</td>';
         echo '<td>' . esc_html($e['time'] ?? '') . '</td>';
