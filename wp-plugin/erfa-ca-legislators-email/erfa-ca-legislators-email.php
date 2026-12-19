@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ERFA CA Legislators Email Tool
  * Description: Email your CA Assembly member and State Senator (matched by address) in support of the CA Anti-Crime Open Letter, plus organization sign-on form and signatory list.
- * Version: 1.0.9
+ * Version: 1.0.10
  * Author: ERFA PAC
  */
 if (!defined('ABSPATH')) exit;
@@ -130,7 +130,7 @@ function erfa_signon_render_form() {
             var orgMsg = document.getElementById('signonMsg');
             function checkOrg() {
                 var v = orgInput.value.trim().toLowerCase();
-                var blocked = ['individual','personal','self','n/a','na','none'].indexOf(v) !== -1;
+                var blocked = ['individual','personal','self','n/a','na','none'].indexOf(v) !== -1 || /\bindividual\b/.test(v);
                 submitBtn.disabled = blocked;
                 submitBtn.style.opacity = blocked ? '0.5' : '1';
                 submitBtn.style.cursor = blocked ? 'not-allowed' : 'pointer';
@@ -148,6 +148,8 @@ function erfa_signon_render_form() {
             checkOrg();
             form.addEventListener('submit', function (e) {
                 e.preventDefault();
+                checkOrg();
+                if (submitBtn.disabled) { return; }
                 var msg = document.getElementById('signonMsg');
                 var btn = document.getElementById('signonSubmit');
                 btn.disabled = true;
@@ -266,7 +268,7 @@ add_action('rest_api_init', function () {
                     'Please complete organization name, contact name, title, a valid contact email, contact phone, and city.',
                     ['status' => 400]);
             }
-            if (preg_match('/^(individual|personal|self|n\/?a|none)$/i', $org)) {
+            if (preg_match('/^(individual|personal|self|n\/?a|none)$/i', $org) || preg_match('/\bindividual\b/i', $org)) {
                 return new WP_Error('erfa_signon_individual',
                     'This form is for organizations only, not individuals. Individuals: please email your legislators at https://erfapac.com/email-your-legislators/',
                     ['status' => 400]);
