@@ -137,6 +137,29 @@
         // which queries Census server-side; standalone queries Census
         // directly via JSONP.
         const GEOCODE_ENDPOINT = '__ERFA_GEOCODE_ENDPOINT__';
+        const USAGE_ENDPOINT = '__ERFA_USAGE_ENDPOINT__';
+
+        // Record send-button clicks for admin statistics (district/ZIP/method
+        // only — never name, email, or street address). Fire-and-forget.
+        let lastRecorded = { key: '', at: 0 };
+        function recordSend(method, zip) {
+            try {
+                if (!USAGE_ENDPOINT || USAGE_ENDPOINT.indexOf('__ERFA') === 0) return;
+                const ad = matchedAssembly ? parseInt(matchedAssembly.district, 10) : 0;
+                const sd = matchedSenator ? parseInt(matchedSenator.district, 10) : 0;
+                if (!ad && !sd) return;
+                const key = method + '|' + ad + '|' + sd + '|' + zip;
+                const now = Date.now();
+                if (lastRecorded.key === key && now - lastRecorded.at < 10000) return; // double-click guard
+                lastRecorded = { key, at: now };
+                const payload = JSON.stringify({ assemblyDistrict: ad, senateDistrict: sd, zip, method });
+                if (navigator.sendBeacon) {
+                    navigator.sendBeacon(USAGE_ENDPOINT, new Blob([payload], { type: 'application/json' }));
+                } else {
+                    fetch(USAGE_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload, keepalive: true }).catch(() => {});
+                }
+            } catch (e) { /* statistics must never block sending */ }
+        }
 
         let assemblyMembers = [];
         let senators = [];
@@ -496,7 +519,8 @@ Respectfully,
         function openGmail() {
             const payload = buildComposePayload();
             if (!payload) return;
-            const { subject, body, toEmail } = payload;
+            const { subject, body, toEmail, zip } = payload;
+            recordSend('gmail', zip);
             const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || '');
             const targetUrl = isMobile
                 ? `googlegmail://co?to=${encodeURIComponent(toEmail)}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
@@ -507,14 +531,16 @@ Respectfully,
         function openOutlookWebmail() {
             const payload = buildComposePayload();
             if (!payload) return;
-            const { subject, body, toEmail } = payload;
+            const { subject, body, toEmail, zip } = payload;
+            recordSend('outlook', zip);
             openComposeUrl(`https://outlook.live.com/mail/0/deeplink/compose?to=${encodeURIComponent(toEmail)}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`);
         }
 
         function openYahooMail() {
             const payload = buildComposePayload();
             if (!payload) return;
-            const { subject, body, toEmail } = payload;
+            const { subject, body, toEmail, zip } = payload;
+            recordSend('yahoo', zip);
             openComposeUrl(`https://compose.mail.yahoo.com/?to=${encodeURIComponent(toEmail)}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`);
         }
 
@@ -522,7 +548,8 @@ Respectfully,
             e.preventDefault();
             const payload = buildComposePayload();
             if (!payload) return;
-            const { subject, body, toEmail } = payload;
+            const { subject, body, toEmail, zip } = payload;
+            recordSend('mailto', zip);
             const mailtoLink = `mailto:${encodeURIComponent(toEmail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
             const msg = document.getElementById('successMsg');
             if (msg) {
