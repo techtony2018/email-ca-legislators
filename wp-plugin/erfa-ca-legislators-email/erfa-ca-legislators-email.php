@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: ERFA CA Legislators Email Tool
- * Description: Email your CA Assembly member and State Senator (matched by address) in support of the CA Anti-Crime Open Letter, plus organization sign-on form and signatory list.
- * Version: 1.0.14
+ * Description: Email your CA Assembly member and State Senator (matched by address) in support of the CA Fight Crime Open Letter, plus organization sign-on form and signatory list.
+ * Version: 1.0.15
  * Author: ERFA PAC
  */
 if (!defined('ABSPATH')) exit;
@@ -81,7 +81,7 @@ function erfa_signon_render_form() {
     ?>
     <div class="erfa-signon" style="max-width:700px;margin:0 auto;">
         <form id="erfaSignonForm">
-            <p style="margin-bottom:12px;"><strong>Organizations and businesses only.</strong> If you are trying to sign as an individual we respectfully request you to <a href="https://erfapac.com/email-your-legislators/">send emails to your representatives</a> instead. Add your organization or business as a signatory to the CA Anti-Crime Open Letter. Approved organizations and businesses are listed on the open letter page. Contact details are used only to verify the sign-on and are not published.</p>
+            <p style="margin-bottom:12px;"><strong>Organizations and businesses only.</strong> If you are trying to sign as an individual we respectfully request you to <a href="https://erfapac.com/email-your-legislators/">send emails to your representatives</a> instead. Add your organization or business as a signatory to the CA Fight Crime Open Letter. Approved organizations and businesses are listed on the open letter page. Contact details are used only to verify the sign-on and are not published.</p>
             <div style="margin-bottom:12px;">
                 <label for="signonOrg"><strong>Organization name *</strong></label><br>
                 <input type="text" id="signonOrg" required style="width:100%;padding:10px 12px;border:1px solid #ccc;border-radius:8px;">
@@ -307,7 +307,7 @@ add_action('rest_api_init', function () {
                     return ($e['status'] ?? '') === 'pending';
                 }));
                 $subject = sprintf('[ERFA PAC] New open letter sign-on pending: %s', $org);
-                $body = "A new organization has signed on to the CA Anti-Crime Open Letter and is pending approval.\n\n"
+                $body = "A new organization has signed on to the CA Fight Crime Open Letter and is pending approval.\n\n"
                     . "Organization: {$org}\n"
                     . "Contact: {$contact}" . ($title !== '' ? " ({$title})" : '') . "\n"
                     . "Contact email: {$email}\n"
