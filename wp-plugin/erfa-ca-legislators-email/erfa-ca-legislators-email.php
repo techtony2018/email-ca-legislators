@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ERFA CA Legislators Email Tool
  * Description: Email your CA Assembly member and State Senator (matched by address) in support of the CA Fight Crime Open Letter, plus organization sign-on form and signatory list.
- * Version: 1.0.16
+ * Version: 1.0.17
  * Author: ERFA PAC
  */
 if (!defined('ABSPATH')) exit;
@@ -114,6 +114,12 @@ function erfa_signon_render_form() {
                 <label for="signonWebsite">Website</label><br>
                 <input type="url" id="signonWebsite" placeholder="https://" style="width:100%;padding:10px 12px;border:1px solid #ccc;border-radius:8px;">
             </div>
+            <div style="margin-bottom:12px;">
+                <label><strong>Is there an organization logo you want us to use? Please give us the link to it, or upload it.</strong></label><br>
+                <input type="url" id="signonLogoLink" placeholder="Logo link (https://)" style="width:100%;padding:10px 12px;border:1px solid #ccc;border-radius:8px;margin-bottom:8px;">
+                <input type="file" id="signonLogoFile" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml" style="width:100%;padding:10px 12px;border:1px solid #ccc;border-radius:8px;">
+                <div style="font-size:13px;color:#555;margin-top:4px;">Optional. Image file, up to 5 MB.</div>
+            </div>
             <!-- honeypot: real users leave this empty -->
             <div style="display:none;" aria-hidden="true">
                 <label>Leave this field empty <input type="text" id="signonFax" tabindex="-1" autocomplete="off"></label>
@@ -155,20 +161,21 @@ function erfa_signon_render_form() {
                 var btn = document.getElementById('signonSubmit');
                 btn.disabled = true;
                 btn.textContent = 'Submitting...';
-                var payload = {
-                    org: document.getElementById('signonOrg').value.trim(),
-                    contact: document.getElementById('signonContact').value.trim(),
-                    title: document.getElementById('signonTitle').value.trim(),
-                    email: document.getElementById('signonEmail').value.trim(),
-                    phone: document.getElementById('signonPhone').value.trim(),
-                    city: document.getElementById('signonCity').value.trim(),
-                    website: document.getElementById('signonWebsite').value.trim(),
-                    fax: document.getElementById('signonFax').value.trim()
-                };
+                var payload = new FormData();
+                payload.append('org', document.getElementById('signonOrg').value.trim());
+                payload.append('contact', document.getElementById('signonContact').value.trim());
+                payload.append('title', document.getElementById('signonTitle').value.trim());
+                payload.append('email', document.getElementById('signonEmail').value.trim());
+                payload.append('phone', document.getElementById('signonPhone').value.trim());
+                payload.append('city', document.getElementById('signonCity').value.trim());
+                payload.append('website', document.getElementById('signonWebsite').value.trim());
+                payload.append('logo_link', document.getElementById('signonLogoLink').value.trim());
+                payload.append('fax', document.getElementById('signonFax').value.trim());
+                var logoFile = document.getElementById('signonLogoFile').files[0];
+                if (logoFile) payload.append('logo_file', logoFile);
                 fetch(<?php echo wp_json_encode($endpoint); ?>, {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
+                    body: payload
                 }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, data: d }; }); })
                 .then(function (res) {
                     msg.style.display = 'block';
@@ -249,6 +256,7 @@ add_action('rest_api_init', function () {
         'methods'  => 'POST',
         'callback' => function ($request) {
             $params = $request->get_json_params();
+            if (!is_array($params) || !$params) $params = $request->get_body_params();
             if (!is_array($params)) $params = [];
 
             // Honeypot filled = bot. Pretend success, store nothing.
@@ -263,6 +271,28 @@ add_action('rest_api_init', function () {
             $phone   = sanitize_text_field($params['phone'] ?? '');
             $city    = sanitize_text_field($params['city'] ?? '');
             $website = isset($params['website']) ? esc_url_raw(trim((string)$params['website'])) : '';
+            $logo_link = isset($params['logo_link']) ? esc_url_raw(trim((string)$params['logo_link'])) : '';
+            $logo_url = '';
+            $files = $request->get_file_params();
+            if (!empty($files['logo_file']['tmp_name'])) {
+                $f = $files['logo_file'];
+                if (($f['size'] ?? 0) > 5 * 1024 * 1024) {
+                    return new WP_Error('erfa_signon_logo_large', 'Logo file must be 5 MB or smaller.', ['status' => 400]);
+                }
+                $check = wp_check_filetype_and_ext($f['tmp_name'], $f['name'] ?? '');
+                if (empty($check['type']) || strpos($check['type'], 'image/') !== 0) {
+                    return new WP_Error('erfa_signon_logo_type', 'Logo must be an image file (PNG, JPG, WebP, GIF, or SVG).', ['status' => 400]);
+                }
+                require_once ABSPATH . 'wp-admin/includes/file.php';
+                $moved = wp_handle_upload($f, ['test_form' => false, 'mimes' => [
+                    'png' => 'image/png', 'jpg|jpeg' => 'image/jpeg', 'webp' => 'image/webp',
+                    'gif' => 'image/gif', 'svg' => 'image/svg+xml',
+                ]]);
+                if (!empty($moved['error'])) {
+                    return new WP_Error('erfa_signon_logo_upload', $moved['error'], ['status' => 400]);
+                }
+                $logo_url = $moved['url'] ?? '';
+            }
 
             if ($org === '' || $contact === '' || $title === '' || $city === '' || !is_email($email) || strlen(preg_replace('/\D/', '', $phone)) < 7) {
                 return new WP_Error('erfa_signon_invalid',
@@ -294,6 +324,8 @@ add_action('rest_api_init', function () {
                 'phone'   => $phone,
                 'city'    => $city,
                 'website' => $website,
+                'logo_link' => $logo_link,
+                'logo_url' => $logo_url,
                 'time'    => current_time('c'),
                 'status'  => 'pending',
             ];
@@ -314,6 +346,8 @@ add_action('rest_api_init', function () {
                     . "Contact phone: {$phone}\n"
                     . "City: {$city}\n"
                     . ($website !== '' ? "Website: {$website}\n" : '')
+                    . ($logo_link !== '' ? "Logo link: {$logo_link}\n" : '')
+                    . ($logo_url !== '' ? "Logo uploaded: {$logo_url}\n" : '')
                     . "\nPending sign-ons: {$pending}\n"
                     . "Review and approve: " . admin_url('admin.php?page=erfa-signons') . "\n";
                 wp_mail($admin_email, $subject, $body);
@@ -431,7 +465,7 @@ function erfa_signon_admin_page() {
         return;
     }
     echo '<table class="widefat striped"><thead><tr>';
-    foreach (['Organization', 'Contact', 'Email', 'Phone', 'City', 'Website', 'Submitted', 'Status', 'Actions'] as $h) {
+    foreach (['Organization', 'Contact', 'Email', 'Phone', 'City', 'Website', 'Logo', 'Submitted', 'Status', 'Actions'] as $h) {
         echo '<th>' . esc_html($h) . '</th>';
     }
     echo '</tr></thead><tbody>';
@@ -443,6 +477,8 @@ function erfa_signon_admin_page() {
         echo '<td>' . esc_html($e['phone'] ?? '') . '</td>';
         echo '<td>' . esc_html($e['city'] ?? '') . '</td>';
         echo '<td>' . (!empty($e['website']) ? '<a href="' . esc_url($e['website']) . '" target="_blank" rel="noopener noreferrer">' . esc_html($e['website']) . '</a>' : '') . '</td>';
+        $logo = $e['logo_url'] ?? ($e['logo_link'] ?? '');
+        echo '<td>' . ($logo ? '<a href="' . esc_url($logo) . '" target="_blank" rel="noopener noreferrer"><img src="' . esc_url($logo) . '" style="max-width:80px;max-height:60px;"></a>' : '') . '</td>';
         echo '<td>' . esc_html($e['time'] ?? '') . '</td>';
         echo '<td>' . esc_html($e['status'] ?? '') . '</td>';
         echo '<td><form method="post" style="display:inline;">';
