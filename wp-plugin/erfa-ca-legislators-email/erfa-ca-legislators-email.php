@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ERFA CA Legislators Email Tool
  * Description: Email your CA Assembly member and State Senator (matched by address) in support of the CA Fight Crime Open Letter, plus organization sign-on form and signatory list.
- * Version: 1.0.15
+ * Version: 1.0.16
  * Author: ERFA PAC
  */
 if (!defined('ABSPATH')) exit;
